@@ -40,7 +40,7 @@ h2 { font-size: 34px; padding: 10px 20px; margin: 35px 0 15px; scroll-margin-top
 
 .menu {
     position: sticky;
-    top: 10px;                                       /* Небольшой отступ от верхнего края экрана */
+    top: max(12px, env(safe-area-inset-top));                                       /* Небольшой отступ от верхнего края экрана */
     z-index: 90;
     max-width: 780px;                                /* Ограничиваем ширину, чтобы меню не расползалось на весь монитор */
     margin: 0 auto 25px;                             /* Центрируем капсулу */
@@ -204,8 +204,49 @@ h2 { font-size: 34px; padding: 10px 20px; margin: 35px 0 15px; scroll-margin-top
 .detail-img-slot img { width: 100%; height: auto; display: block; }
 @media (max-width: 600px) { .details-grid { grid-template-columns: 1fr; } }
 
-.dress-palette { display: flex; justify-content: center; gap: 10px; margin: 25px 0; }
-.dress-square { width: 48px; height: 48px; border: 2px solid var(--text-dark); border-radius: 8px; }
+.dress-palette {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;               /* Увеличили расстояние между сердечками */
+    margin: 25px auto;
+}
+
+.dress-palette svg {
+    width: 64px;             /* Крупный размер для компьютера */
+    height: 64px;
+    min-width: 64px;
+    min-height: 64px;
+    display: block;
+    flex-shrink: 0;
+    /* Тонкая обводка по контуру, чтобы светло-бежевое сердечко не терялось на фоне */
+    stroke: var(--text-dark);
+    stroke-width: 1.2px;
+    filter: drop-shadow(0 4px 8px rgba(62, 58, 57, 0.12));
+}
+
+/* На телефоне делаем чуть компактнее, чтобы 4 штуки точно влезли в ряд */
+@media (max-width: 480px) {
+    .dress-palette { gap: 12px; }
+    .dress-palette svg {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+        min-height: 52px;
+        }
+}
+
+.dress-square {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    min-height: 46px;
+    flex-shrink: 0;
+    border: 2px solid var(--text-dark);
+    border-radius: 50%; /* Сделает аккуратные кружочки вместо квадратов, можно оставить 10px */
+    display: inline-block;
+}
+
 .dress-note { font-size: 17px; color: var(--accent-green); font-weight: bold; }
 
 .survey-card { width: 100%; max-width: 600px; margin: 0 auto; background-color: var(--bg-white); padding: 25px 20px; text-align: left; }
@@ -351,3 +392,54 @@ body::before {
     z-index: -1;                                    /* Убираем слой строго за весь контент и карточки */
     pointer-events: none;                           /* Чтобы фоновый слой не мешал нажимать на кнопки */
 }
+
+.dress-palette svg {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* --- ПРИВЕТСТВИЕ С ЗАЙЧИКАМИ СЛЕВА --- */
+.welcome-flex {
+    display: flex;
+    align-items: center;        /* Выравниваем зайчиков и текст по вертикальному центру */
+    justify-content: center;
+    gap: 20px;                  /* Расстояние между зайцами и текстом */
+    max-width: 780px;
+    margin: 20px auto 35px;
+    padding: 0 15px;
+}
+
+.welcome-bunnies {
+    width: 145px;               /* Аккуратная ширина, чтобы не перетягивали всё внимание */
+    height: auto;
+    flex-shrink: 0;             /* Запрещаем сжимать картинку */
+    filter: drop-shadow(0 6px 12px rgba(201, 100, 123, 0.22));
+    transform: rotate(-4deg);   /* Лёгкий живой наклон, как у настоящей наклейки */
+}
+
+.welcome-text {
+    text-align: left;           /* Выравниваем текст по левому краю рядом с картинкой */
+}
+
+.welcome-text h1 {
+    text-align: left;
+    margin-top: 0;
+}
+
+/* На узких экранах телефонов ставим зайцев сверху по центру, чтобы текст читался свободно */
+@media (max-width: 550px) {
+    .welcome-flex {
+        flex-direction: column;
+        text-align: center;
+    }
+    .welcome-text, .welcome-text h1 {
+        text-align: center;
+    }
+    .welcome-bunnies {
+        width: 120px;
+    }
+}
+
