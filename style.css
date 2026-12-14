@@ -1,109 +1,98 @@
-html {
-    scroll-behavior: smooth;
+:root {
+    --bg-main: #FAF6F0;
+    --bg-card-pink: #F5E1E6;
+    --bg-white: #FFFFFF;
+    --accent-pink: #C9647B;
+    --accent-green: #587246;
+    --text-dark: #3E3A39;
+    --text-muted: #6E6A69;
 }
+
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
     padding: 20px 10px;
-    background-color: #F4ECE1;                      /* Тёплый кремово-бежевый фон всей страницы */
+    background-color: var(--bg-main);
     font-family: 'Sofia Sans Condensed', sans-serif;
     font-size: 20px;
-    color: #4A4A4A;
+    color: var(--text-dark);
     line-height: 1.4;
 }
 
-/* --- ЗАГОЛОВКИ --- */
-h1 {
+h1, h2, .date-title, .calendar-month {
     text-align: center;
     font-family: 'Pacifico', cursive;
-    color: #DF6882;
-    font-size: 38px;
+    color: var(--accent-pink);
     font-weight: normal;
-    margin: 20px 10px 15px;
-    line-height: 1.2;
 }
 
-h2 {
-    text-align: center;
-    font-family: 'Pacifico', cursive;
-    color: #DF6882;
-    font-size: 34px;
-    font-weight: normal;
-    background-color: transparent;
-    padding: 10px 20px;
-    margin-top: 35px;
-    margin-bottom: 15px;
-    scroll-margin-top: 75px;
+h1 { font-size: 38px; margin: 20px 10px 15px; line-height: 1.2; }
+h2 { font-size: 34px; padding: 10px 20px; margin: 35px 0 15px; scroll-margin-top: 75px; }
+
+.text { text-align: center; max-width: 750px; margin: 0 auto; padding: 10px 15px; }
+
+.location-card, .detail-text, .survey-card, .contacts-box, .password-card, .gift-card, .calendar {
+    border: 2px solid var(--accent-pink);
+    border-radius: 15px;
+    box-sizing: border-box;
 }
 
-/* Основной контейнер секций */
-.text {
-    text-align: center;
-    max-width: 750px;
-    margin: 0 auto;
-    padding: 10px 15px;
-}
-
-/* --- ЗАКРЕПЛЁННОЕ МЕНЮ --- */
 .menu {
-    position: sticky;            /* Приклеивает меню к верху при прокрутке */
-    top: 0;
-    z-index: 90;                 /* Чтобы меню было поверх карточек и картинок */
-    background-color: rgba(244, 236, 225, 0.95); /* Полупрозрачный бежевый фон в тон страницы */
-    backdrop-filter: blur(5px);  /* Лёгкое размытие фона под меню */
+    position: sticky;
+    top: 10px;                                       /* Небольшой отступ от верхнего края экрана */
+    z-index: 90;
+    max-width: 780px;                                /* Ограничиваем ширину, чтобы меню не расползалось на весь монитор */
+    margin: 0 auto 25px;                             /* Центрируем капсулу */
+    background-color: rgba(250, 246, 240, 0.88);
+    backdrop-filter: blur(8px);
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
-    padding: 10px 8px;
-    margin: 0 -10px 25px;        /* Растягиваем плашку на всю ширину экрана */
-    border-bottom: 1px solid rgba(223, 104, 130, 0.3);
+    padding: 8px 14px;
+    border: 1.5px solid rgba(201, 100, 123, 0.35);   /* Тонкая розовая рамка по всему периметру */
+    border-radius: 25px;                             /* Красивое закругление краёв */
+    box-shadow: 0 6px 20px rgba(201, 100, 123, 0.12); /* Мягкая воздушная тень */
 }
+
 
 .btn {
     display: inline-block;
     text-decoration: none;
-    color: #4A4A4A;
-    background-color: #F3CED8;
+    color: var(--text-dark);
+    background-color: var(--bg-card-pink);
     font-family: 'Sofia Sans Condensed', sans-serif;
     font-size: 17px;
     padding: 6px 14px;
-    border: 2px solid #DF6882;
+    border: 2px solid var(--accent-pink);
     border-radius: 12px;
+    cursor: pointer;
     transition: 0.2s;
-    white-space: nowrap;         /* Запрещаем перенос текста внутри кнопки на две строки */
+    white-space: nowrap;
 }
 
-.btn:hover, .btn:active {
-    background-color: #DF6882;
-    color: #FFFFFF;
-}
+.btn:hover, .btn:active { background-color: var(--accent-pink); color: var(--bg-white); }
 
-/* На телефоне делаем меню аккуратной горизонтальной полосой со свайпом */
 @media (max-width: 650px) {
     .menu {
-        flex-wrap: nowrap;       /* Выстраиваем все кнопки в один ряд */
+        flex-wrap: nowrap;
         justify-content: flex-start;
-        overflow-x: auto;        /* Включаем горизонтальную прокрутку пальцем */
+        overflow-x: auto;
         -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;   /* Прячем полосу прокрутки в Firefox */
+        scrollbar-width: none;
     }
-    
-    .menu::-webkit-scrollbar {
-        display: none;           /* Прячем полосу прокрутки в Chrome и Safari */
-    }
+    .menu::-webkit-scrollbar { display: none; }
 }
 
-
-/* --- МЕСТО ПОД ФОТОГРАФИЮ --- */
 .photo-slot {
     width: 100%;
     max-width: 500px;
     min-height: 280px;
     margin: 0 auto 25px;
-    background-color: #88B06B;          /* Оливково-зелёный фон-заглушка, как на 1 слайде */
-    color: #FFFFFF;
-    border: 2px solid #DF6882;
+    background-color: var(--accent-green);
+    color: var(--bg-white);
+    border: 2px solid var(--accent-pink);
     border-radius: 15px;
     display: flex;
     align-items: center;
@@ -111,107 +100,32 @@ h2 {
     overflow: hidden;
 }
 
-.main-photo {
-    width: 100%;
-    height: auto;
-    display: block;
-}
+.main-photo { width: 100%; height: auto; display: block; }
 
-/* --- ДАТА, ТАЙМЕР И КАЛЕНДАРЬ --- */
-.date-title {
-    text-align: center;
-    font-family: 'Pacifico', cursive;
-    color: #DF6882;
-    font-size: 24px;
-    margin-top: 0;
-    margin-bottom: 20px;
-}
-
-.datetime-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 25px;
-}
-
-.timer {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
+.date-title { font-size: 24px; margin: 0 0 20px; }
+.datetime-wrapper { display: flex; flex-direction: column; align-items: center; gap: 25px; }
+.timer { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 
 .timer-item {
-    background-color: #F3CED8;          /* Нежно-розовая карточка */
-    border: 2px solid #DF6882;
+    background-color: var(--bg-card-pink);
+    border: 2px solid var(--accent-pink);
     border-radius: 12px;
     padding: 10px 12px;
     min-width: 72px;
     text-align: center;
 }
 
-.timer-item span {
-    display: block;
-    font-size: 28px;
-    font-weight: bold;
-    color: #6D8339;                     /* Оливковый акцент на цифрах */
-}
+.timer-item span { display: block; font-size: 28px; font-weight: bold; color: var(--accent-green); }
 
-/* Карточка календаря */
-.calendar {
-    width: 100%;
-    max-width: 310px;
-    background-color: #FFFFFF;
-    border: 2px solid #DF6882;
-    border-radius: 15px;
-    padding: 15px;
-}
+.calendar { width: 100%; max-width: 310px; background-color: var(--bg-white); padding: 15px; }
+.calendar-month { font-size: 22px; margin-bottom: 10px; border-bottom: 1px solid var(--bg-card-pink); padding-bottom: 6px; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.calendar-grid div { height: 34px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
 
-.calendar-month {
-    text-align: center;
-    font-family: 'Pacifico', cursive;
-    color: #DF6882;
-    font-size: 22px;
-    margin-bottom: 10px;
-    border-bottom: 1px solid #F3CED8;
-    padding-bottom: 6px;
-}
-
-.calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-    text-align: center;
-}
-
-.calendar-grid div {
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 17px;
-}
-
-.day-name {
-    font-weight: bold;
-    color: #6D8339;
-}
-
-.weekend {
-    color: #DF6882;
-}
-
-/* --- ВАША ДАТА С СЕРДЕЧКОМ --- */
-.wedding-day {
-    position: relative;
-    font-weight: bold;
-    color: #4A4A4A;
-}
-
-.wedding-day span {
-    position: relative;
-    z-index: 2;
-}
+.day-name { font-weight: bold; color: var(--accent-green); }
+.weekend { color: var(--accent-pink); }
+.wedding-day { position: relative; font-weight: bold; }
+.wedding-day span { position: relative; z-index: 2; }
 
 .heart-icon {
     position: absolute;
@@ -222,362 +136,183 @@ h2 {
     transform: translate(-50%, -50%);
     z-index: 1;
     fill: none;
-    stroke: #e63946;
+    stroke: #D64550;
     stroke-width: 2.2;
     animation: heartbeat 1.8s infinite ease-in-out;
 }
 
 @keyframes heartbeat {
-    0%, 100% {
-        transform: translate(-50%, -50%) scale(1);
-    }
-    50% {
-        transform: translate(-50%, -50%) scale(1.18);
-    }
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.18); }
 }
 
-/* --- КАРТОЧКИ ЛОКАЦИЙ ("ГДЕ?") --- */
-.locations {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-}
-
-.location-card {
-    width: 100%;
-    max-width: 550px;
-    background-color: #F3CED8;          /* Нежно-розовый фон карточек */
-    border: 2px solid #DF6882;
-    border-radius: 15px;
-    padding: 20px;
-    text-align: left;
-    box-sizing: border-box;
-}
+.locations { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.location-card { width: 100%; max-width: 550px; background-color: var(--bg-card-pink); padding: 20px; text-align: left; }
 
 .location-time {
     font-size: 21px;
     font-weight: bold;
-    color: #DF6882;
-    border-bottom: 1px solid #DF6882;
+    color: var(--accent-pink);
+    border-bottom: 1px solid var(--accent-pink);
     padding-bottom: 8px;
     margin-bottom: 12px;
 }
 
-.location-card b {
-    color: #6D8339;                     /* Выделяем адреса оливковым цветом, как в презентации */
-}
+.location-card b { color: var(--accent-green); }
 
-.map-btn {
-    background-color: #FFFFFF;
-    color: #6D8339;
-    border-color: #6D8339;
-    margin-top: 10px;
+.map-btn, .wishlist-jump-btn {
+    background-color: var(--bg-white);
+    color: var(--accent-green);
+    border: 2px solid var(--accent-green);
+    margin-top: 12px;
     font-weight: bold;
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 17px;
+    transition: 0.2s;
 }
 
-.map-btn:hover, .map-btn:active {
-    background-color: #6D8339;
-    color: #FFFFFF;
-}
+.map-btn:hover, .wishlist-jump-btn:hover { background-color: var(--accent-green); color: var(--bg-white); }
 
-/* --- СЕКЦИЯ "ДЕТАЛИ" (ШАХМАТНАЯ СЕТКА) --- */
 .details-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr; /* Две равные колонки на компьютере */
+    grid-template-columns: 1fr 1fr;
     gap: 20px;
     align-items: center;
     max-width: 700px;
     margin: 0 auto;
 }
 
-.detail-text {
-    background-color: #F3CED8;
-    border: 2px solid #DF6882;
-    border-radius: 15px;
-    padding: 20px;
-    text-align: left;
-}
+.detail-text { background-color: var(--bg-card-pink); padding: 20px; text-align: left; }
+.detail-text p { margin: 0; }
 
-.detail-text p {
-    margin: 0;
-}
-
-/* Заглушка под рисунки и мемы */
 .detail-img-slot {
     min-height: 150px;
-    background-color: #FFFFFF;
-    border: 2px dashed #DF6882;
+    background-color: var(--bg-white);
+    border: 2px dashed var(--accent-pink);
     border-radius: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #DF6882;
+    color: var(--accent-pink);
     font-size: 16px;
     overflow: hidden;
 }
 
-.detail-img-slot img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
+.detail-img-slot img { width: 100%; height: auto; display: block; }
+@media (max-width: 600px) { .details-grid { grid-template-columns: 1fr; } }
 
-/* На телефоне перестраиваем сетку 2x2 в одну аккуратную колонку */
-@media (max-width: 600px) {
-    .details-grid {
-        grid-template-columns: 1fr;
-    }
-}
+.dress-palette { display: flex; justify-content: center; gap: 10px; margin: 25px 0; }
+.dress-square { width: 48px; height: 48px; border: 2px solid var(--text-dark); border-radius: 8px; }
+.dress-note { font-size: 17px; color: var(--accent-green); font-weight: bold; }
 
-/* --- СЕКЦИЯ "ДРЕСС-КОД" (КВАДРАТЫ) --- */
-.dress-palette {
-    display: flex;
-    justify-content: center;
-    gap: 10px;               /* Уменьшили расстояние между квадратами */
-    margin: 25px 0;
-}
+.survey-card { width: 100%; max-width: 600px; margin: 0 auto; background-color: var(--bg-white); padding: 25px 20px; text-align: left; }
+.question { margin-bottom: 24px; }
+.q-title { display: block; font-size: 20px; font-weight: bold; margin-bottom: 10px; }
+.q-title small { font-weight: normal; color: var(--text-muted); }
 
-.dress-square {
-    width: 48px;             /* Сделали размер компактнее, чтобы 4 штуки встали в ряд */
-    height: 48px;
-    border: 2px solid #4A4A4A;
-    border-radius: 8px;
-}
+.options-list { display: flex; flex-direction: column; gap: 8px; }
+.options-list label, .sub-drinks-list label { display: flex; align-items: center; gap: 8px; color: var(--accent-green); cursor: pointer; }
+.options-list input, .sub-drinks-list input { accent-color: var(--accent-green); width: 18px; height: 18px; }
 
-.dress-note {
-    font-size: 17px;
-    color: #6D8339;
-    font-weight: bold;
-}
-
-/* --- АНКЕТА ГОСТЯ (СЛАЙДЫ 6-7) --- */
-.survey-card {
-    width: 100%;
-    max-width: 600px;
-    margin: 0 auto;
-    background-color: #FFFFFF;          /* Белый фон карточки, как на слайдах 6-7 */
-    border: 2px solid #DF6882;
-    border-radius: 15px;
-    padding: 25px 20px;
-    text-align: left;
-    box-sizing: border-box;
-}
-
-.question {
-    margin-bottom: 24px;
-}
-
-.q-title {
-    display: block;
-    font-size: 20px;
-    font-weight: bold;
-    color: #4A4A4A;
-    margin-bottom: 10px;
-}
-
-.q-title small {
-    font-weight: normal;
-    font-size: 16px;
-    color: #777777;
-}
-
-/* Поле ввода в виде подчёркнутой линии */
 .line-input {
     width: 100%;
     border: none;
-    border-bottom: 2px solid #6D8339;   /* Оливковая линия подчёркивания */
+    border-bottom: 2px solid var(--accent-pink);
     background: transparent;
     font-family: 'Sofia Sans Condensed', sans-serif;
     font-size: 19px;
-    color: #4A4A4A;
-    padding: 6px 4px;
-    outline: none;                      /* Убирает стандартную синюю обводку при клике */
+    color: var(--text-dark);
+    padding: 6px 2px;
+    margin-top: 8px;
     box-sizing: border-box;
+    outline: none;
 }
 
-.line-input:focus {
-    border-bottom-color: #DF6882;       /* При нажатии линия подсвечивается розовым */
+.line-input:focus { border-bottom-color: var(--accent-green); }
+
+.later-note {
+    margin: 10px 0 0;
+    padding: 10px 14px;
+    background-color: var(--bg-card-pink);
+    border-left: 4px solid var(--accent-pink);
+    border-radius: 8px;
+    font-size: 17px;
 }
 
-/* Список вариантов ответа оливковым цветом */
-.options-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 10px;
-}
+.add-buttons-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 
-.options-list label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #6D8339;                     /* Оливковый цвет пунктов, как в презентации */
-    font-size: 19px;
-    cursor: pointer;
-}
-
-/* Окрашиваем сами кружочки radio и галочки checkbox в оливковый цвет */
-.options-list input[type="radio"],
-.options-list input[type="checkbox"] {
-    accent-color: #6D8339;
-    width: 18px;
-    height: 18px;
-    cursor: pointer;
-}
-
-.inline-field span {
-    font-weight: bold;
-    white-space: nowrap;                /* Чтобы слово "Аллергены:" не переносилось */
-}
-
-/* Кнопка отправки */
-.submit-btn {
-    width: 100%;
-    background-color: #DF6882;
-    color: #FFFFFF;
-    font-size: 20px;
-    font-weight: bold;
-    padding: 12px;
-    cursor: pointer;
-    margin-top: 10px;
-}
-
-.submit-btn:hover {
-    background-color: #6D8339;
-    border-color: #6D8339;
-}
-
-.form-success {
-    text-align: center;
-    color: #6D8339;
-    font-weight: bold;
-    margin-top: 15px;
-    margin-bottom: 0;
-}
-
-/* --- ДОБАВЛЕНИЕ ГОСТЕЙ / ДЕТЕЙ В АНКЕТЕ --- */
-.extra-guests-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 10px;
-}
-
-/* Строчка с полем ввода и крестиком удаления */
-.extra-guest-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-/* Кнопка "+ Добавить человека / ребёнка" */
 .add-guest-btn {
-    margin-top: 12px;
-    background-color: #F3CED8;
-    color: #4A4A4A;
-    border: 2px dashed #DF6882;
+    background-color: transparent;
+    color: var(--accent-green);
+    border: 1.5px dashed var(--accent-green);
     border-radius: 10px;
-    padding: 8px 14px;
+    padding: 6px 14px;
     font-family: 'Sofia Sans Condensed', sans-serif;
-    font-size: 18px;
+    font-size: 17px;
+    font-weight: bold;
     cursor: pointer;
+    margin-top: 10px;
     transition: 0.2s;
 }
 
-.add-guest-btn:hover {
-    background-color: #DF6882;
-    color: #FFFFFF;
-    border-style: solid;
-}
+.add-buttons-group .add-guest-btn { margin-top: 0; }
+.add-guest-btn:hover { background-color: var(--accent-green); color: var(--bg-white); }
 
-/* Кнопка-крестик для удаления лишней строчки */
-.remove-guest-btn {
-    background: none;
-    border: none;
-    color: #DF6882;
-    font-size: 24px;
-    font-weight: bold;
-    cursor: pointer;
-    padding: 0 6px;
-    line-height: 1;
-}
+.extra-guests-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.extra-guest-row, .guest-subcard-header { display: flex; align-items: center; gap: 8px; }
+.extra-guest-row .line-input, .guest-subcard-header .line-input { margin-top: 0; }
 
-.remove-guest-btn:hover {
-    color: #b83b3b;
-}
+.remove-guest-btn { background: none; border: none; color: var(--accent-pink); font-size: 24px; font-weight: bold; cursor: pointer; padding: 0 6px; }
+.guest-subcard { background-color: var(--bg-main); border: 1px solid var(--accent-pink); border-radius: 12px; padding: 14px; }
+.sub-drinks-title { font-size: 16px; font-weight: bold; margin: 12px 0 8px; }
+.sub-drinks-list { display: flex; flex-wrap: wrap; gap: 8px 14px; }
 
-.section-with-decor {
-    position: relative; /* Делаем блок опорной точкой для картинки */
-}
-
-.decor-right {
-    position: absolute;
-    top: -15px;         /* Сдвигаем чуть вверх */
-    right: -10px;       /* Прижимаем к правому краю */
-    width: 80px;        /* Задаём аккуратный размер */
-    pointer-events: none; /* Чтобы картинка не мешала нажимать на кнопки под ней */
-}
-
-/* --- ВИШЛИСТ И ФИНАЛЬНЫЙ БЛОК (СЛАЙД 8) --- */
-.wishlist-btn {
-    background-color: #6D8339;
-    color: #FFFFFF;
-    border-color: #6D8339;
+.submit-btn, .wishlist-btn {
+    background-color: var(--accent-green);
+    color: var(--bg-white);
+    border-color: var(--accent-green);
     font-size: 20px;
     font-weight: bold;
     padding: 12px 28px;
     margin-top: 10px;
 }
 
-.wishlist-btn:hover, .wishlist-btn:active {
-    background-color: #DF6882;
-    border-color: #DF6882;
-}
+.submit-btn { display: block; width: 100%; }
+.submit-btn:hover, .wishlist-btn:hover { background-color: var(--accent-pink); border-color: var(--accent-pink); }
+.form-success { text-align: center; color: var(--accent-green); font-weight: bold; margin-top: 15px; margin-bottom: 0; }
 
-.final-section {
-    max-width: 650px;
-    margin: 40px auto 50px;
-    padding: 0 15px;
-    text-align: center;
-    scroll-margin-top: 75px; /* Добавляем отступ сверху при клике на "Поддержка" */
-}
+.final-section { max-width: 650px; margin: 40px auto 50px; padding: 0 15px; text-align: center; scroll-margin-top: 75px; }
+.final-title { font-size: 30px; line-height: 1.3; margin-bottom: 20px; }
+.contacts-box { background-color: var(--bg-card-pink); padding: 20px 25px; display: inline-block; }
+.contact-person { margin-bottom: 18px; }
+.contact-person:last-child { margin-bottom: 0; }
+.person-name { margin: 0 0 8px; font-size: 20px; }
+.person-name a { color: var(--accent-green); font-weight: bold; text-decoration: none; border-bottom: 1px dashed var(--accent-green); }
 
-.final-title {
-    font-size: 30px;
-    line-height: 1.3;
-    margin-bottom: 20px;
-}
+.messenger-links { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.msg-btn { display: inline-block; padding: 6px 14px; border-radius: 10px; font-size: 16px; font-weight: bold; text-decoration: none; color: var(--bg-white); transition: opacity 0.2s; }
+.msg-btn:hover { opacity: 0.85; }
+.tg-btn { background-color: #2AABEE; }
+.vk-btn { background-color: #0077FF; }
 
-.contacts-box {
-    background-color: #F3CED8;
-    border: 2px solid #DF6882;
-    border-radius: 15px;
-    padding: 15px 25px;
-    display: inline-block;
-}
+.password-overlay { position: fixed; inset: 0; background-color: var(--bg-main); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 15px; }
+.password-card { background-color: var(--bg-white); padding: 30px 25px; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); }
+.password-card h2 { margin-top: 0; }
+.date-input { text-align: center; cursor: pointer; min-height: 42px; }
+.password-error { color: #D64550; font-size: 16px; margin: 10px 0 0; }
 
-.contacts-box p {
-    margin: 8px 0;
-}
-
-.contacts-box a {
-    color: #6D8339;
-    font-weight: bold;
-    text-decoration: none;
-    border-bottom: 1px dashed #6D8339;
-}
-
-/* --- КНОПКА "НАВЕРХ" --- */
 .scroll-top-btn {
-    position: fixed;         /* Приклеивает кнопку к экрану, чтобы она всегда была под рукой */
+    position: fixed;
     bottom: 20px;
     right: 20px;
     width: 44px;
     height: 44px;
-    background-color: #DF6882;
-    color: #FFFFFF;
-    border: 2px solid #FFFFFF;
+    background-color: var(--accent-pink);
+    color: var(--bg-white);
+    border: 2px solid var(--bg-white);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -585,262 +320,34 @@ h2 {
     text-decoration: none;
     font-size: 22px;
     font-weight: bold;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
     z-index: 100;
     transition: 0.2s;
 }
 
-.scroll-top-btn:hover {
-    background-color: #6D8339;
-    transform: translateY(-3px); /* Лёгкий подскок вверх при наведении */
-}
+.scroll-top-btn:hover { background-color: var(--accent-green); transform: translateY(-3px); }
 
-/* --- КНОПКИ TELEGRAM И ВК В КОНТАКТАХ --- */
-.contact-person {
-    margin-bottom: 18px;
-}
+.wishlist-nav { max-width: 900px; margin: 15px auto 10px; padding: 0 15px; text-align: left; }
+.wishlist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 900px; margin: 25px auto 50px; padding: 0 15px; }
+.gift-card { background-color: var(--bg-white); padding: 18px; display: flex; flex-direction: column; text-align: center; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); }
+.gift-img-box { width: 100%; height: 200px; background-color: var(--bg-main); border-radius: 10px; overflow: hidden; margin-bottom: 15px; }
+.gift-img-box img { width: 100%; height: 100%; object-fit: cover; }
+.gift-title { font-family: 'Cormorant Infant', serif; font-size: 26px; margin: 0 0 8px; }
+.gift-desc { font-size: 18px; color: var(--text-muted); margin: 0 0 12px; flex-grow: 1; }
+.gift-price { font-size: 20px; font-weight: bold; color: var(--accent-green); margin-bottom: 14px; }
+.gift-btn { width: 100%; box-sizing: border-box; }
 
-.contact-person:last-child {
-    margin-bottom: 0;
-}
-
-.person-name {
-    margin: 0 0 8px 0;
-    font-size: 20px;
-}
-
-.messenger-links {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.msg-btn {
-    display: inline-block;
-    padding: 6px 14px;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
-    text-decoration: none;
-    color: #FFFFFF !important;   /* Перебиваем зелёный цвет обычных ссылок в contacts-box */
-    border: none !important;
-    transition: opacity 0.2s;
-}
-
-.msg-btn:hover {
-    opacity: 0.85;
-}
-
-/* Фирменные цвета мессенджеров */
-.tg-btn {
-    background-color: #2AABEE;   /* Голубой Telegram */
-}
-
-.vk-btn {
-    background-color: #0077FF;   /* Синий ВКонтакте */
-}
-
-/* Кнопка быстрого перехода к вишлисту внутри карточки "Детали" */
-.wishlist-jump-btn {
-    display: inline-block;
-    margin-top: 14px;
-    padding: 6px 14px;
-    background-color: #FFFFFF;
-    color: #6D8339;
-    border: 2px solid #6D8339;
-    border-radius: 10px;
-    font-size: 17px;
-    font-weight: bold;
-    text-decoration: none;
-    transition: 0.2s;
-}
-
-.wishlist-jump-btn:hover, .wishlist-jump-btn:active {
-    background-color: #6D8339;
-    color: #FFFFFF;
-}
-
-.later-note {
-    margin: 10px 0 0;
-    padding: 10px 14px;
-    background-color: #F3CED8;
-    border-left: 4px solid #DF6882;
-    border-radius: 8px;
-    font-size: 17px;
-    color: #4A4A4A;
-}
-
-/* Контейнер для двух кнопок добавления */
-.add-buttons-group {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 12px;
-}
-
-.add-buttons-group .add-guest-btn {
-    margin-top: 0;
-}
-
-/* Мини-карточка добавленного взрослого или ребёнка */
-.guest-subcard {
-    background-color: #F4ECE1;
-    border: 1px solid #DF6882;
-    border-radius: 12px;
-    padding: 14px;
-    margin-top: 10px;
-}
-
-.guest-subcard-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.sub-drinks-title {
-    font-size: 16px;
-    font-weight: bold;
-    color: #4A4A4A;
-    margin: 12px 0 8px;
-}
-
-/* Компактная сетка напитков внутри карточки гостя */
-.sub-drinks-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 14px;
-}
-
-.sub-drinks-list label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 17px;
-    color: #6D8339;
-    cursor: pointer;
-}
-
-.sub-drinks-list input[type="checkbox"] {
-    accent-color: #6D8339;
-    width: 16px;
-    height: 16px;
-}
-
-/* --- ЭКРАН ПАРОЛЯ --- */
-.password-overlay {
+/* --- ФОНОВЫЙ «ШЛЕЙФ» НА ВСЮ СТРАНИЦУ --- */
+body::before {
+    content: "";
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #F4ECE1;
-    z-index: 9999; /* Перекрывает всё на странице, включая закреплённое меню */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 15px;
-    box-sizing: border-box;
-}
-
-.password-card {
-    background-color: #FFFFFF;
-    border: 2px solid #DF6882;
-    border-radius: 15px;
-    padding: 30px 25px;
-    max-width: 400px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-}
-
-.password-card h2 {
-    margin-top: 0;
-}
-
-.password-error {
-    color: #e63946;
-    font-size: 16px;
-    margin-top: 10px;
-    margin-bottom: 0;
-}
-
-.date-input {
-    text-align: center;
-    cursor: pointer;
-    min-height: 42px;
-}
-
-/* --- СТРАНИЦА ВИШЛИСТА (WISHLIST.HTML) --- */
-.wishlist-nav {
-    max-width: 900px;
-    margin: 15px auto 10px;
-    padding: 0 15px;
-    text-align: left;
-}
-
-.wishlist-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px;
-    max-width: 900px;
-    margin: 25px auto 50px;
-    padding: 0 15px;
-}
-
-.gift-card {
-    background-color: #FFFFFF;
-    border: 2px solid #DF6882;
-    border-radius: 15px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-
-.gift-img-box {
-    width: 100%;
-    height: 200px;
-    background-color: #F4ECE1;
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.gift-img-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Картинка красиво заполнит рамку без искажений */
-}
-
-.gift-title {
-    font-family: 'Cormorant Infant', serif;
-    font-size: 26px;
-    color: #4A4A4A;
-    margin: 0 0 8px;
-}
-
-.gift-desc {
-    font-size: 18px;
-    color: #666666;
-    margin: 0 0 12px;
-    flex-grow: 1; /* Выравнивает кнопки внизу карточек на одном уровне, даже если описания разной длины */
-}
-
-.gift-price {
-    font-size: 20px;
-    font-weight: bold;
-    color: #6D8339;
-    margin-bottom: 14px;
-}
-
-.gift-btn {
-    background-color: #F3CED8;
-    color: #4A4A4A;
-    width: 100%;
-    box-sizing: border-box;
+    inset: 0;                                       /* Растягиваем на весь экран (вверх, вниз, влево, вправо) */
+    background-image: url('photo/images.jpg');   /* Путь к вашему фото в папке photo */
+    background-position: center;
+    background-size: cover;                         /* Фото красиво заполнит весь экран без пустых полос */
+    background-repeat: no-repeat;
+    opacity: 0.14;                                  /* Прозрачность «шлейфа» (от 0.08 до 0.20 — идеально для чтения) */
+    filter: blur(2px);                              /* Лёгкая дымка, чтобы мелкие детали фото не спорили с текстом */
+    z-index: -1;                                    /* Убираем слой строго за весь контент и карточки */
+    pointer-events: none;                           /* Чтобы фоновый слой не мешал нажимать на кнопки */
 }
