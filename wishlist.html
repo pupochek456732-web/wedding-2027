@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Вишлист — Наша свадьба</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩷</text></svg>">
+    <!-- Подключаем те же шрифты и наш общий файл стилей -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Кнопка возврата на главную страницу -->
+    <div class="wishlist-nav">
+        <a href="index.html" class="btn">← Вернуться к приглашению</a>
+    </div>
+
+    <h1>Наш вишлист</h1>
+    <div class="text">
+        <p>Мы будем рады любому вашему вниманию! Если вы хотите подарить что-то конкретное, вот список вещей, которые сделают наш дом уютнее:</p>
+    </div>
+
+    <!-- Сетка с карточками подарков -->
+    <div class="wishlist-grid">
+
+        <!-- Карточка подарка №1 -->
+        <div class="gift-card">
+            <div class="gift-img-box">
+                <!-- Замени путь на картинку товара из папки photo -->
+                <img src="photo/I'm Potato Size Poster" alt="Название подарка">
+            </div>
+            <h3 class="gift-title">Фаллоимитатор</h3>
+            <p class="gift-desc">Чтобы у нас оставалось больше времени друг на друга</p>
+            <div class="gift-price">~ 2 677 ₽</div>
+            <a href="https://www.ozon.ru/product/falloimitator-60sm-6502448284/?sh=77rWL1A7lw" target="_blank" class="btn gift-btn">Посмотреть в магазине</a>
+        </div>
+
+        <!-- Карточка подарка №2 -->
+        <div class="gift-card">
+            <div class="gift-img-box">
+                <img src="photo/gift2.jpg" alt="Название подарка">
+            </div>
+            <h3 class="gift-title">Страпон реалистичный с трусиками</h3>
+            <p class="gift-desc">Для идеального утреннего Т_Т вдвоём</p>
+            <div class="gift-price">~ 18 000 ₽</div>
+            <a href="https://www.wildberries.ru/catalog/1479569227/detail.aspx" target="_blank" class="btn gift-btn">Посмотреть в магазине</a>
+        </div>
+
+        <!-- Чтобы добавить ещё подарок, просто скопируй любой блок <div class="gift-card">...</div> -->
+
+    </div>
+
+    <!-- Кнопка "Наверх" -->
+    <a href="#" class="scroll-top-btn" title="Наверх">↑</a>
+
+</body>
+</html>
