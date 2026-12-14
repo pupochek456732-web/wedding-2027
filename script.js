@@ -264,11 +264,11 @@ attendanceRadios.forEach(radio => {
     });
 });
 
-// --- ЗАЩИТА ПАРОЛЕМ ЧЕРЕЗ КАЛЕНДАРЬ ---
-// Укажите даты рождения строго в формате 'ГГГГ-ММ-ДД'
-const VALID_PASSWORDS = [
-    '1999-12-29', // <-- Дата рождения жениха (Год-Месяц-День)
-    '2002-03-05'  // <-- Дата рождения невесты (Год-Месяц-День)
+// --- ЗАЩИТА ПАРОЛЕМ ЧЕРЕЗ КАЛЕНДАРЬ (ШИФРОВАНИЕ SHA-256) ---
+// Вставьте сюда ваши длинные хэши, полученные в консоли браузера
+const VALID_HASHES = [
+    '807c079d868c643b155b900d8287410f30f22389226f508c709e413b060d233c', // Дата рождения жениха
+    '12d7a6daac5145328b138b456dc03c4e71d12e8597953ac3ae6ce5ccae2078a4'  // Дата рождения невесты
 ];
 
 const passwordOverlay = document.getElementById('passwordOverlay');
@@ -276,12 +276,27 @@ const passwordInput = document.getElementById('sitePasswordInput');
 const unlockBtn = document.getElementById('unlockBtn');
 const passwordError = document.getElementById('passwordError');
 
+// Функция, которая превращает выбранную гостем дату в шифр SHA-256
+async function getSha256(str) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(str);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Если гость уже проходил проверку на этом телефоне ранее, пускаем сразу
 if (localStorage.getItem('weddingUnlocked') === 'true') {
     passwordOverlay.style.display = 'none';
 }
 
-function checkPassword() {
-    if (VALID_PASSWORDS.includes(passwordInput.value)) {
+async function checkPassword() {
+    if (!passwordInput.value) return; // Если дату не выбрали, ничего не делаем
+
+    // Шифруем то, что выбрал гость, и сравниваем с нашими эталонами
+    const enteredHash = await getSha256(passwordInput.value);
+
+    if (VALID_HASHES.includes(enteredHash)) {
         passwordOverlay.style.display = 'none';
         localStorage.setItem('weddingUnlocked', 'true');
     } else {
