@@ -1,0 +1,297 @@
+// 1. Задаем целевую дату свадьбы
+const weddingDate = new Date('2027-09-11T14:00:00').getTime();
+
+// 2. Функция обновления таймера
+function updateTimer() {
+    const now = new Date().getTime();
+    const diff = weddingDate - now;
+
+    if (diff <= 0) {
+        document.querySelector('.timer').innerHTML = '<b>Этот счастливый день настал!</b>';
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / 1000 / 60) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('days').textContent = String(days).padStart(2, '0');
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+}
+
+updateTimer();
+setInterval(updateTimer, 1000);
+
+// --- ПОКАЗ/СКРЫТИЕ КНОПОК ДОБАВЛЕНИЯ ГОСТЕЙ (+1 / ДЕТИ) ---
+const plusOneRadios = document.querySelectorAll('input[name="plusOne"]');
+const extraGuestsSection = document.getElementById('extraGuestsSection');
+
+plusOneRadios.forEach(radio => {
+    radio.addEventListener('change', function() {
+        if (this.value === 'Буду с парой / детьми') {
+            extraGuestsSection.style.display = 'block';
+        } else {
+            extraGuestsSection.style.display = 'none';
+        }
+    });
+});
+
+// --- ДОБАВЛЕНИЕ ВЗРОСЛЫХ И ДЕТЕЙ С ВЫБОРОМ НАПИТКОВ ---
+const addAdultBtn = document.getElementById('addAdultBtn');
+const addChildBtn = document.getElementById('addChildBtn');
+const extraGuestsList = document.getElementById('extraGuestsList');
+
+
+function createGuestCard(type) {
+    const isChild = (type === 'child');
+
+    // 1. Создаем карточку гостя
+    const card = document.createElement('div');
+    card.className = 'guest-subcard';
+    card.dataset.guestType = isChild ? 'Ребёнок' : 'Взрослый';
+
+    // 2. Шапка карточки: поле имени + крестик удаления
+    const header = document.createElement('div');
+    header.className = 'guest-subcard-header';
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'line-input guest-name-input';
+    input.placeholder = isChild ? 'Имя и возраст ребёнка...' : 'Имя и фамилия взрослого...';
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'remove-guest-btn';
+    removeBtn.innerHTML = '&times;';
+    removeBtn.title = 'Удалить';
+    removeBtn.addEventListener('click', () => card.remove());
+
+    header.appendChild(input);
+    header.appendChild(removeBtn);
+    card.appendChild(header);
+
+    // 3. Блок выбора напитков именно для этого человека
+    const drinksTitle = document.createElement('div');
+    drinksTitle.className = 'sub-drinks-title';
+    drinksTitle.textContent = isChild ? 'Что будет пить ребёнок?' : 'Предпочтения по напиткам:';
+    card.appendChild(drinksTitle);
+
+    const drinksList = document.createElement('div');
+    drinksList.className = 'sub-drinks-list';
+
+    // Разные наборы напитков для детей и взрослых
+    const options = isChild 
+        ? ['Сок', 'Лимонад', 'Вода', 'Морс']
+        : ['Шампанское', 'Белое вино', 'Красное вино', 'Водка', 'Коньяк', 'Виски', 'Не пьёт'];
+
+    options.forEach(drink => {
+        const label = document.createElement('label');
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.value = drink;
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(' ' + drink.toLowerCase()));
+        drinksList.appendChild(label);
+    });
+
+    card.appendChild(drinksList);
+    extraGuestsList.appendChild(card);
+
+    // Автоматически переключаем радио-кнопку на "буду с парой / детьми"
+    const withGuestsRadio = document.querySelector('input[name="plusOne"][value="Буду с парой / детьми"]');
+    if (withGuestsRadio) withGuestsRadio.checked = true;
+
+    input.focus();
+}
+
+if (addAdultBtn) {
+    addAdultBtn.addEventListener('click', () => createGuestCard('adult'));
+}
+if (addChildBtn) {
+    addChildBtn.addEventListener('click', () => createGuestCard('child'));
+}
+
+
+// --- ДОБАВЛЕНИЕ ТРЕКОВ ПО КНОПКЕ "+" ---
+const addMusicBtn = document.getElementById('addMusicBtn');
+const extraMusicList = document.getElementById('extraMusicList');
+
+if (addMusicBtn) {
+    addMusicBtn.addEventListener('click', function() {
+        const row = document.createElement('div');
+        row.className = 'extra-guest-row';
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.name = 'music[]';
+        input.className = 'line-input';
+        input.placeholder = 'Исполнитель — название песни...';
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'remove-guest-btn';
+        removeBtn.innerHTML = '&times;';
+        removeBtn.title = 'Удалить';
+
+        removeBtn.addEventListener('click', function() {
+            row.remove();
+        });
+
+        row.appendChild(input);
+        row.appendChild(removeBtn);
+        extraMusicList.appendChild(row);
+        
+        input.focus();
+    });
+}
+
+// --- ОТПРАВКА АНКЕТЫ В GOOGLE ТАБЛИЦУ ---
+const rsvpForm = document.getElementById('rsvpForm');
+const formMessage = document.getElementById('formMessage');
+
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyahlrY8E8O3iMgOU9FJ6aJ6MM2OQ-imYukbbGr6BbfSpcRTkKkoY8lc9XIO9TCajvn/exec';
+
+rsvpForm.addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    const submitBtn = rsvpForm.querySelector('.submit-btn');
+    submitBtn.textContent = 'Отправляем...';
+    submitBtn.disabled = true;
+
+    const formData = new FormData(rsvpForm);
+
+    const drinks = formData.getAll('drinks').join(', ') || 'Не выбрано';
+    
+    const extraGuests = formData.getAll('extraGuest[]')
+        .filter(name => name.trim() !== '')
+        .join('; ');
+
+    // Собираем данные по каждому добавленному взрослому и ребёнку
+    const guestCards = document.querySelectorAll('.guest-subcard');
+    const extraGuestsArray = [];
+
+    guestCards.forEach(card => {
+        const type = card.dataset.guestType; // "Взрослый" или "Ребёнок"
+        const name = card.querySelector('.guest-name-input').value.trim();
+        
+        // Собираем отмеченные галочки именно внутри этой карточки
+        const checkedDrinks = Array.from(card.querySelectorAll('input[type="checkbox"]:checked'))
+            .map(cb => cb.value)
+            .join(', ');
+
+        if (name) {
+            let info = `${type}: ${name}`;
+            if (checkedDrinks) {
+                info += ` (${checkedDrinks})`;
+            }
+            extraGuestsArray.push(info);
+        }
+    });
+
+    let plusOneText = formData.get('plusOne');
+    if (extraGuestsArray.length > 0) {
+        plusOneText += ' — ' + extraGuestsArray.join('; ');
+    }
+
+    let allergyText = formData.get('allergy');
+    if (formData.get('allergyText').trim() !== '') {
+        allergyText += ' (' + formData.get('allergyText').trim() + ')';
+    }
+
+    const allTracks = [
+        ...formData.getAll('music[]'),
+        ...formData.getAll('music')
+    ].filter(track => track && track.trim() !== '');
+
+    const musicList = allTracks.join('; ') || 'Нет';
+
+    const payload = {
+        guestName: formData.get('guestName'),
+        attendance: formData.get('attendance'),
+        drinks: drinks,
+        plusOne: plusOneText,
+        allergy: allergyText,
+        music: musicList
+    };
+
+    try {
+        await fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        });
+
+        formMessage.style.display = 'block';
+        rsvpForm.reset();
+        extraGuestsList.innerHTML = '';
+        extraMusicList.innerHTML = '';
+    } catch (error) {
+        alert('Не удалось отправить анкету. Проверьте интернет и попробуйте ещё раз.');
+    } finally {
+        submitBtn.textContent = 'Отправить анкету';
+        submitBtn.disabled = false;
+    }
+});
+
+// --- СКРЫТИЕ ЛИШНИХ ВОПРОСОВ В ЗАВИСИМОСТИ ОТ ПРИСУТСТВИЯ ---
+const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
+const attendingDetails = document.getElementById('attendingDetails');
+const laterNote = document.getElementById('laterNote');
+const submitBtn = document.getElementById('submitBtn');
+
+attendanceRadios.forEach(radio => {
+    radio.addEventListener('change', function() {
+        if (this.value === 'Буду') {
+            attendingDetails.style.display = 'block';
+            laterNote.style.display = 'none';
+            submitBtn.textContent = 'Отправить анкету';
+        } else if (this.value === 'Дам ответ позже') {
+            attendingDetails.style.display = 'none';
+            laterNote.style.display = 'block';
+            submitBtn.textContent = 'Отправить ответ';
+        } else {
+            // Если выбрано "К сожалению, не получится"
+            attendingDetails.style.display = 'none';
+            laterNote.style.display = 'none';
+            submitBtn.textContent = 'Отправить ответ';
+        }
+    });
+});
+
+// --- ЗАЩИТА ПАРОЛЕМ ЧЕРЕЗ КАЛЕНДАРЬ ---
+// Укажите даты рождения строго в формате 'ГГГГ-ММ-ДД'
+const VALID_PASSWORDS = [
+    '1999-12-29', // <-- Дата рождения жениха (Год-Месяц-День)
+    '2002-03-05'  // <-- Дата рождения невесты (Год-Месяц-День)
+];
+
+const passwordOverlay = document.getElementById('passwordOverlay');
+const passwordInput = document.getElementById('sitePasswordInput');
+const unlockBtn = document.getElementById('unlockBtn');
+const passwordError = document.getElementById('passwordError');
+
+if (localStorage.getItem('weddingUnlocked') === 'true') {
+    passwordOverlay.style.display = 'none';
+}
+
+function checkPassword() {
+    if (VALID_PASSWORDS.includes(passwordInput.value)) {
+        passwordOverlay.style.display = 'none';
+        localStorage.setItem('weddingUnlocked', 'true');
+    } else {
+        passwordError.style.display = 'block';
+    }
+}
+
+if (unlockBtn) {
+    unlockBtn.addEventListener('click', checkPassword);
+    passwordInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') checkPassword();
+    });
+}

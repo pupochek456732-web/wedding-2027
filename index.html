@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение на свадьбу</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩷</text></svg>">
+    
+    <!-- Подключаем шрифты Pacifico и Sofia Sans Condensed -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Экран ввода пароля -->
+    <div id="passwordOverlay" class="password-overlay">
+        <div class="password-card">
+            <h2>Приглашение на свадьбу</h2>
+            <p>Чтобы открыть приглашение, введите <b>дату рождения жениха или невесты</b> (в формате ДД.ММ.ГГГГ):</p>
+            <input type="date" id="sitePasswordInput" class="line-input">
+            <button type="button" id="unlockBtn" class="btn submit-btn">Открыть приглашение</button>
+            <p id="passwordError" class="password-error" style="display: none;">Дата не совпала, попробуйте вспомнить или спросите у нас ;)</p>
+        </div>
+    </div>
+
+    <nav class="menu">
+        <a href="#section1" class="btn">Дата свадьбы</a>
+        <a href="#section2" class="btn">Место проведения</a>
+        <a href="#section3" class="btn">Детали</a>
+        <a href="#section4" class="btn">Дресс-код</a>
+        <a href="#section5" class="btn">Подтвердить присутствие</a>
+        <a href="#section6" class="btn">Виш-лист</a>
+        <a href="#section7" class="btn">Поддержка</a>
+    </nav>
+    <!-- Наша фотография -->
+     <div class="photo-slot">
+        <!-- Когда фото будет готово, просто замените путь в src на ваш файл -->
+        <img src="X:\Сайт-приглашение\Photo\images.jpg" alt="Наша фотография" class="main-photo">
+    </div>
+    <h1>Дорогие друзья, родные и близкие!</h1>
+        <div class="text">
+            <p>Скоро состоится очень важное и счастливое для нас событие - наша свадьба! 
+            С большим удовольствием приглашаем вас разделить 
+            с нами эту радость!</p>
+        </div>
+        <!-- тут будет какой-нибудь узорчик/рисунок -->
+
+        <div>
+            <h2 id="section1">Когда состоится?</h2> 
+<div class="text">
+    <p class="date-title">11 сентября 2027 года</p>
+
+    <!-- Общая обёртка для таймера и календаря -->
+    <div class="datetime-wrapper">
+        <!-- Левая часть: таймер -->
+        <div class="timer">
+            <div class="timer-item">
+                <span id="days">00</span>
+                <small>дней</small>
+            </div>
+            <div class="timer-item">
+                <span id="hours">00</span>
+                <small>часов</small>
+            </div>
+            <div class="timer-item">
+                <span id="minutes">00</span>
+                <small>минут</small>
+            </div>
+            <div class="timer-item">
+                <span id="seconds">00</span>
+                <small>секунд</small>
+            </div>
+        </div>
+
+        <!-- Календарь -->
+<div class="calendar">
+    <div class="calendar-month">Сентябрь 2027</div>
+    <div class="calendar-grid">
+        <div class="day-name">Пн</div>
+        <div class="day-name">Вт</div>
+        <div class="day-name">Ср</div>
+        <div class="day-name">Чт</div>
+        <div class="day-name">Пт</div>
+        <div class="day-name weekend">Сб</div>
+        <div class="day-name weekend">Вс</div>
+
+        <div></div>
+        <div></div>
+
+        <div>1</div><div>2</div><div>3</div><div class="weekend">4</div><div class="weekend">5</div>
+        <div>6</div><div>7</div><div>8</div><div>9</div><div>10</div>
+        
+        <div class="wedding-day">
+            <span>11</span>
+            <svg class="heart-icon" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+        </div>
+        
+        <div class="weekend">12</div>
+        <div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div class="weekend">18</div><div class="weekend">19</div>
+        <div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div class="weekend">25</div><div class="weekend">26</div>
+        <div>27</div><div>28</div><div>29</div><div>30</div>
+    </div>
+</div>
+
+    <h2 id="section2">Где?</h2>
+    <div class="text">
+        <div class="locations">
+            <!-- Карточка 1: ЗАГС -->
+            <div class="location-card">
+                <div class="location-time">14:00 — ЗАГС</div>
+                <p>В случае, если вы желаете пойти с нами в ЗАГС, приглашаем по адресу: <b>г. Балаково, ул. Минская, 2</b>.</p>
+                <p class="location-note">Советуем прийти на 15–20 минут раньше.</p>
+                <a href="https://yandex.ru/maps/11143/balakovo/house/minskaya_ulitsa_2/YE4YcQ5hTEUCQFtofXxwc3tjYA==/?ll=47.791823%2C52.012656&z=18.4" target="_blank" class="btn map-btn">Открыть в Яндекс.Картах</a>
+            </div>
+
+            <!-- Карточка 2: Выездная регистрация -->
+            <div class="location-card">
+                <div class="location-time">14:45 — Сбор гостей и выездная регистрация</div>
+                <p>Если же вы хотите спокойно собраться и встретить нас уже на выездной регистрации, приглашаем вас по адресу: <b>г. Балаково, ул. Логиновская, 1</b>.</p>
+                <a href="https://yandex.ru/maps/11143/balakovo/?ll=47.799912%2C52.047710&mode=whatshere&whatshere%5Bpoint%5D=47.799880%2C52.047708&whatshere%5Bzoom%5D=21&z=19.2" target="_blank" class="btn map-btn">Открыть в Яндекс.Картах</a>
+            </div>
+
+            <!-- Карточка 3: Банкет -->
+            <div class="location-card">
+                <div class="location-time">После регистрации — Праздничный банкет</div>
+                <p>Банкет состоится в ресторане «Волжанка» по адресу: <b>г. Балаково, ул. Академика Жук, 10А</b>.</p>
+                <a href="https://yandex.ru/maps/11143/balakovo/house/ulitsa_akademika_zhuk_10a/YE4YcQBlSkQAQFtofXxzcH5nZA==/?ll=47.775386%2C52.021250&z=19.28" target="_blank" class="btn map-btn">Открыть в Яндекс.Картах</a>
+            </div>
+        </div>
+    </div>
+    <!-- тут будет какой-нибудь узорчик/рисунок -->
+
+    <!-- Секция 3: Детали (Слайд 4) -->
+<h2 id="section3">Детали</h2> 
+<div class="text">
+    <div class="details-grid">
+        <!-- Левый верхний угол: текст про цветы -->
+        <div class="detail-text">
+            <p>Пожалуйста, не дарите нам цветы. Мы не успеем насладиться их красотой до отъезда в свадебное путешествие</p>
+        </div>
+
+        <!-- Правый верхний угол: слот под рисунок 1 -->
+        <div class="detail-img-slot">
+            <span>Тут будет рисунок / стикер</span>
+            <!-- Когда картинка будет готова, раскрой тег ниже: -->
+            <!-- <img src="img/detail1.png" alt="Деталь 1"> -->
+        </div>
+
+        <!-- Левый нижний угол: слот под рисунок 2 (мем) -->
+        <div class="detail-img-slot">
+            <span>Тут будет мем / рисунок</span>
+            <!-- <img src="img/detail2.png" alt="Деталь 2"> -->
+        </div>
+
+        <!-- Правый нижний угол: текст про конверт -->
+        <div class="detail-text">
+            <p>Вместо этого вы можете выбрать подарок из списка пожеланий, а лучше — вложить подарок в конверт и пополнить наш семейный бюджет</p>
+            <a href="#section6" class="wishlist-jump-btn">К вишлисту ↓</a>
+        </div>
+    </div>
+</div>
+
+<!-- Секция 4: Дресс-код (Слайд 5) -->
+<h2 id="section4">Дресс-код</h2>
+<div class="text">
+    <p>Нам будет очень приятно, если при выборе наряда вы поддержите цветовую гамму нашего мероприятия:</p>
+    
+    <div class="dress-palette">
+        <!-- Сердечко 1: Пыльно-розовый -->
+        <svg class="dress-heart" viewBox="0 0 24 24" style="fill: #E79BA8;" title="Пыльно-розовый">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+
+        <!-- Сердечко 2: Шоколадный -->
+        <svg class="dress-heart" viewBox="0 0 24 24" style="fill: #543E33;" title="Шоколадный">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+
+        <!-- Сердечко 3: Оливковый -->
+        <svg class="dress-heart" viewBox="0 0 24 24" style="fill: #708238;" title="Оливковый">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+
+        <!-- Сердечко 4: Бежевый -->
+        <svg class="dress-heart" viewBox="0 0 24 24" style="fill: #DDD4C5;" title="Бежевый">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </div>
+    
+    <p class="dress-note">*мужчины могут надеть брюки чёрного цвета</p>
+</div>
+
+    <h2 id="section5">Анкета</h2>  
+<div class="text">
+    <form id="rsvpForm" class="survey-card">
+    
+    <!-- Вопрос 1 -->
+    <div class="question">
+        <label class="q-title" for="guestName">1. Ваше имя и фамилия</label>
+        <input type="text" id="guestName" name="guestName" class="line-input" placeholder="Напишите здесь..." required>
+    </div>
+
+    <!-- Вопрос 2 -->
+    <div class="question">
+        <div class="q-title">2. Присутствие</div>
+        <div class="options-list">
+            <label><input type="radio" name="attendance" value="Буду" checked> буду</label>
+            <label><input type="radio" name="attendance" value="К сожалению, не получится"> к сожалению, не получится</label>
+            <label><input type="radio" name="attendance" value="Дам ответ позже"> дам ответ позже</label>
+        </div>
+        <p id="laterNote" class="later-note" style="display: none;">
+            Хорошо! Отправьте анкету сейчас, чтобы мы знали, что вы получили приглашение. Будем ждать ваш точный ответ до 1 августа 2027 года ♥
+        </p>
+    </div>
+
+    <!-- НАЧАЛО СКРЫВАЕМОГО БЛОКА (вопросы 3–6 лежат ВНУТРИ него) -->
+    <div id="attendingDetails">
+
+        <!-- Вопрос 3 -->
+        <div class="question">
+            <div class="q-title">3. Ваши предпочтения по напиткам? <small>(можно выбрать несколько)</small></div>
+            <div class="options-list">
+                <label><input type="checkbox" name="drinks" value="Шампанское"> шампанское</label>
+                <label><input type="checkbox" name="drinks" value="Белое вино"> белое вино</label>
+                <label><input type="checkbox" name="drinks" value="Красное вино"> красное вино</label>
+                <label><input type="checkbox" name="drinks" value="Водка"> водка</label>
+                <label><input type="checkbox" name="drinks" value="Коньяк"> коньяк</label>
+                <label><input type="checkbox" name="drinks" value="Виски"> виски</label>
+                <label><input type="checkbox" name="drinks" value="Не пью"> не пью</label>
+            </div>
+        </div>
+
+        <!-- Вопрос 4: Гости +1 и дети -->
+        <div class="question">
+            <div class="q-title">4. Будет ли с вами пара (+1) или дети?</div>
+            <div class="options-list">
+                <label><input type="radio" name="plusOne" value="Буду один/одна" checked> буду один/одна</label>
+                <label><input type="radio" name="plusOne" value="Буду с парой / детьми"> буду с парой / детьми (укажите ниже)</label>
+            </div>
+
+            <!-- Скрытый по умолчанию блок для дополнительных гостей -->
+            <div id="extraGuestsSection" style="display: none;">
+                <div id="extraGuestsList" class="extra-guests-list"></div>
+
+                <div class="add-buttons-group">
+                    <button type="button" id="addAdultBtn" class="add-guest-btn">+ Добавить взрослого (+1)</button>
+                    <button type="button" id="addChildBtn" class="add-guest-btn">+ Добавить ребёнка</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Вопрос 5 -->
+        <div class="question">
+            <div class="q-title">5. Имеется ли у вас аллергия? Если да, укажите на что</div>
+            <div class="options-list">
+                <label><input type="radio" name="allergy" value="Имеется"> имеется</label>
+                <label><input type="radio" name="allergy" value="Не имеется" checked> не имеется</label>
+            </div>
+            <input type="text" id="allergyText" name="allergyText" class="line-input" placeholder="Аллергены (укажите продукты, если есть)...">
+        </div>
+
+        <!-- Вопрос 6 -->
+        <div class="question">
+            <label class="q-title" for="music">6. Если у вас есть пожелания по музыке, можете указать названия треков и мы учтём их при составлении плейлиста</label>
+            <input type="text" id="music" name="music[]" class="line-input" placeholder="Исполнитель — название песни...">
+            <div id="extraMusicList" class="extra-guests-list"></div>
+            <button type="button" id="addMusicBtn" class="add-guest-btn">+ Добавить ещё трек</button>
+        </div>
+
+    </div>
+    <!-- КОНЕЦ СКРЫВАЕМОГО БЛОКА -->
+
+    <button type="submit" id="submitBtn" class="btn submit-btn">Отправить анкету</button>
+    <p id="formMessage" class="form-success" style="display: none;">Спасибо! Ваши ответы записаны ♥</p>
+</form>
+    </div>
+
+
+    <!-- Секция 6: Вишлист (Слайд 8) -->
+<h2 id="section6">Вишлист</h2> 
+<div class="text">
+    <p>Если вы хотите порадовать нас конкретным подарком, мы собрали список идей:</p>
+    <!-- Позже замени # на ссылку на ваш вишлист (например, OhMyWishes или Podarkus) -->
+    <a href="#" target="_blank" class="btn wishlist-btn">Открыть вишлист</a>
+</div>
+
+<!-- Секция 7: Поддержка и финальная фраза (Слайд 8) -->
+<div id="section7" class="final-section">
+    <h2 class="final-title">Если вдруг у вас возникнут какие-либо вопросы, будем рады ответить на них</h2>
+    
+    <div class="contacts-box">
+    <!-- Контакты жениха -->
+    <div class="contact-person">
+        <p class="person-name"><b>Жених:</b> <a href="tel:+79298296709">+7 (929) 829-67-09</a></p>
+        <div class="messenger-links">
+            <!-- Замени vash_nik на свой реальный юзернейм без @ -->
+            <a href="https://t.me/kosiposhkin" target="_blank" class="msg-btn tg-btn">Написать в Telegram</a>
+            <a href="https://vk.me/s.kadushkin" target="_blank" class="msg-btn vk-btn">Написать в ВК</a>
+        </div>
+    </div>
+
+    <!-- Контакты невесты -->
+    <div class="contact-person">
+        <p class="person-name"><b>Невеста:</b> <a href="tel:+79379603742">+7 (937) 960-37-42</a></p>
+        <div class="messenger-links">
+            <a href="https://t.me/marmo0" target="_blank" class="msg-btn tg-btn">Написать в Telegram</a>
+            <a href="https://vk.me/marmo_chan" target="_blank" class="msg-btn vk-btn">Написать в ВК</a>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- Кнопка возврата в начало страницы -->
+<a href="#" class="scroll-top-btn" title="Наверх">↑</a>
+
+    <script src="script.js"></script>
+</body>
+</html>
