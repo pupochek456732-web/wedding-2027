@@ -38,11 +38,14 @@
     <!-- Наша фотография -->
      <div class="photo-slot">
         <!-- Когда фото будет готово, просто замените путь в src на ваш файл -->
-        <img src="photo/foto_3.png" alt="Наша фотография" class="main-photo">
+        <img src="photo/foto_2.png" alt="Наша фотография" class="main-photo">
     </div>
+    <
     <div class="welcome-flex">
-    <img src="photo/bunnies.png" alt="Амурчики" class="welcome-bunnies">
+    <!-- Первый зайчик слева -->
+    <img src="photo/bunny1.png" alt="Амурчик с луком" class="welcome-bunnies">
 
+    <!-- Приветственный текст справа -->
     <div class="welcome-text">
         <h1>Дорогие друзья, родные и близкие!</h1>
         <p>Скоро состоится очень важное и счастливое для нас событие - наша свадьба! С большим удовольствием приглашаем вас разделить с нами эту радость!</p>
@@ -195,6 +198,10 @@
     <p class="dress-note">*мужчины могут надеть брюки чёрного цвета</p>
 </div>
 
+    <div class="sticker-divider">
+        <img src="photo/bunny2.png" alt="Амурчик со стрелой" class="sticker-img">
+    </div>
+
     <h2 id="section5">Анкета</h2>  
 <div class="text">
     <form id="rsvpForm" class="survey-card">
@@ -288,6 +295,9 @@
     <!-- Позже замени # на ссылку на ваш вишлист (например, OhMyWishes или Podarkus) -->
     <a href="wishlist.html" class="btn wishlist-btn">Открыть вишлист</a>
 </div>
+<div class="gif-divider">
+    <img src="photo/Scuba Dancing.gif" alt="Анимация" class="cutout-gif">
+</div>
 
 <!-- Секция 7: Поддержка и финальная фраза (Слайд 8) -->
 <div id="section7" class="final-section">
@@ -321,3 +331,39 @@
     <script src="script.js"></script>
 </body>
 </html>
+
+
+<!-- Секретная кнопка-прикол -->
+<div class="sound-box">
+    <audio id="prikolAudio" src="audio/prikol.mp3"></audio>
+    <button type="button" id="prikolBtn" class="btn prikol-btn">🔊 Нажми на меня</button>
+</div>
+
+<!-- Гифка на весь экран -->
+<img src="photo/daddy.gif" id="flyingGif" class="fullscreen-gif" alt="Сюрприз">
+
+<script>
+    document.getElementById('prikolBtn').addEventListener('click', function() {
+        // 1. Запускаем тихий звук
+        const audio = document.getElementById('prikolAudio');
+        if (audio) {
+            audio.volume = 0.2; // Громкость 20%
+            audio.currentTime = 0;
+            audio.play().catch(err => console.log(err));
+        }
+
+        // 2. Показываем гифку на весь экран с первого кадра
+        const gif = document.getElementById('flyingGif');
+        if (gif) {
+            const src = gif.src;
+            gif.src = '';
+            gif.src = src;
+            gif.style.display = 'block';
+
+            clearTimeout(window.gifHideTimer);
+            window.gifHideTimer = setTimeout(() => {
+                gif.style.display = 'none';
+            }, 2000); // Исчезнет через 2 секунды
+        }
+    });
+</script>

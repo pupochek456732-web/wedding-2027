@@ -310,3 +310,35 @@ if (unlockBtn) {
         if (e.key === 'Enter') checkPassword();
     });
 }
+
+// --- ЗАПУСК ЗВУКА (ТИШЕ) И ГИФКИ ПО КНОПКЕ ---
+const prikolBtn = document.getElementById('prikolBtn');
+const prikolAudio = document.getElementById('prikolAudio');
+const flyingGif = document.getElementById('flyingGif');
+let gifTimer;
+
+if (prikolBtn) {
+    prikolBtn.addEventListener('click', function() {
+        // 1. Запускаем звук на комфортной громкости
+        if (prikolAudio) {
+            prikolAudio.volume = 0.2; // <-- Меняй это число: 0.1 (очень тихо), 0.3 (30%), 0.5 (половина), 1.0 (максимум)
+            prikolAudio.currentTime = 0;
+            prikolAudio.play();
+        }
+
+        // 2. Показываем гифку с первого кадра
+        if (flyingGif) {
+            const currentSrc = flyingGif.src;
+            flyingGif.src = '';
+            flyingGif.src = currentSrc;
+            
+            flyingGif.classList.add('show');
+
+            clearTimeout(gifTimer);
+            gifTimer = setTimeout(function() {
+                flyingGif.classList.remove('show');
+            }, 2000);
+        }
+    });
+}
+

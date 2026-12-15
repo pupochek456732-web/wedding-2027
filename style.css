@@ -383,19 +383,19 @@ body::before {
     content: "";
     position: fixed;
     inset: 0;                                       /* Растягиваем на весь экран (вверх, вниз, влево, вправо) */
-    background-image: url('photo/images.jpg');   /* Путь к вашему фото в папке photo */
+    background-image: url('photo/foto_3.png');   /* Путь к вашему фото в папке photo */
     background-position: center;
     background-size: cover;                         /* Фото красиво заполнит весь экран без пустых полос */
     background-repeat: no-repeat;
-    opacity: 0.14;                                  /* Прозрачность «шлейфа» (от 0.08 до 0.20 — идеально для чтения) */
+    opacity: 0.50;                                  /* Прозрачность «шлейфа» (от 0.08 до 0.20 — идеально для чтения) */
     filter: blur(2px);                              /* Лёгкая дымка, чтобы мелкие детали фото не спорили с текстом */
     z-index: -1;                                    /* Убираем слой строго за весь контент и карточки */
     pointer-events: none;                           /* Чтобы фоновый слой не мешал нажимать на кнопки */
 }
 
 .dress-palette svg {
-    width: 44px;
-    height: 44px;
+    width: 70px;
+    height: 70px;
     min-width: 44px;
     display: block;
     flex-shrink: 0;
@@ -443,3 +443,44 @@ body::before {
     }
 }
 
+.gif-divider {
+    text-align: center;
+    margin: 25px auto;
+}
+
+.cutout-gif {
+    width: 100%;
+    max-width: 180px; /* Ограничиваем размер, чтобы гифка не перекрывала текст */
+    height: auto;
+    display: inline-block;
+    filter: drop-shadow(0 6px 12px rgba(62, 58, 57, 0.18));
+}
+
+/* --- КНОПКА-ПАСХАЛКА СО ЗВУКОМ --- */
+.sound-box {
+    text-align: center;
+    margin: 20px auto 40px;
+}
+
+.prikol-btn {
+    font-size: 16px;
+    padding: 8px 18px;
+    opacity: 0.85;
+}
+
+.prikol-btn:active {
+    transform: scale(0.95); /* Эффект нажатия кнопки */
+}
+
+
+/* --- ГИФКА-СКРИМЕР НА ВЕСЬ ЭКРАН --- */
+.fullscreen-gif {
+    display: none;          /* Изначально полностью скрыта */
+    position: fixed;
+    inset: 0;               /* Растягивается от края до края на весь экран */
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;      /* Заполняет весь экран без пустых полос (поставь contain, если нужно видеть целиком без обрезки) */
+    z-index: 99999;         /* Поверх всех элементов сайта */
+    pointer-events: none;   /* Не мешает кликать сквозь неё */
+}
