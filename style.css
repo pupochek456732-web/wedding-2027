@@ -33,9 +33,24 @@ h2 { font-size: 34px; padding: 10px 20px; margin: 35px 0 15px; scroll-margin-top
 
 .text { text-align: center; max-width: 750px; margin: 0 auto; padding: 10px 15px; }
 
-.location-card, .detail-text, .survey-card, .contacts-box, .password-card, .gift-card, .calendar {
-    border: 2px solid var(--accent-pink);
-    border-radius: 15px;
+/* Выравниваем все контентные блоки и задаём одинаковые отступы по бокам (по 15px) */
+.locations,
+.details-grid,
+.survey-card,
+.final-section,
+.text,
+.menu {
+    width: calc(100% - 15px); /* Оставляем по 15px воздуха слева и справа */
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+/* Убираем лишние отступы у самих карточек внутри .locations, чтобы не сдвигались */
+.location-card {
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
     box-sizing: border-box;
 }
 
@@ -500,4 +515,31 @@ body::before {
     .photo-slot {
         height: 85vh; /* Занимает 85% высоты экрана любого телефона без дикого зума */
     }
+}
+
+/* 1. Возвращаем красивое оформление карточкам локаций */
+.location-card {
+    background-color: var(--bg-card-pink);
+    border: 2px solid var(--accent-pink);
+    border-radius: 20px;
+    padding: 20px 16px;
+    margin: 0 auto 20px;
+    width: 100%;
+    max-width: 550px;
+    box-sizing: border-box;
+    box-shadow: 0 6px 18px rgba(184, 74, 100, 0.12);
+}
+
+/* 2. Удерживаем кнопку «Открыть в Яндекс.Картах» и все остальные кнопки строго внутри карточки */
+.location-card a,
+.location-card button,
+.map-btn {
+    display: inline-block;
+    width: 100%;             /* Кнопка растягивается ровно по внутренней ширине карточки */
+    max-width: 100%;
+    box-sizing: border-box;  /* Отступы и рамка кнопки не вылезают за края */
+    white-space: normal;     /* Разрешаем перенос текста, если экран совсем узкий */
+    text-align: center;
+    padding: 12px 10px;
+    font-size: 18px;
 }
