@@ -87,20 +87,25 @@ h2 { font-size: 34px; padding: 10px 20px; margin: 35px 0 15px; scroll-margin-top
 
 .photo-slot {
     width: 100%;
-    max-width: 500px;
-    min-height: 280px;
+    max-width: 1920px;
+    aspect-ratio: 4 / 3; /* Высота теперь считается сама пропорционально ширине (на ПК будет ~510px) */
+    height: auto; /* Увеличили высоту рамки, чтобы сердечко вошло целиком */
     margin: 0 auto 25px;
-    background-color: var(--accent-green);
-    color: var(--bg-white);
+    background-color: var(--bg-white);
     border: 2px solid var(--accent-pink);
     border-radius: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     overflow: hidden;
+    box-shadow: 0 6px 20px rgba(201, 100, 123, 0.15);
 }
 
-.main-photo { width: 100%; height: auto; display: block; }
+.main-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.38); /* Чуть уменьшили зум, чтобы не срезался верх сердца */
+    transform-origin: center 50%; /* Центрируем строго посередине */
+    display: block;
+}
 
 .date-title { font-size: 24px; margin: 0 0 20px; }
 .datetime-wrapper { display: flex; flex-direction: column; align-items: center; gap: 25px; }
