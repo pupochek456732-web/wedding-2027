@@ -15,6 +15,19 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position: absolute;">
+  <defs>
+    <!-- Фильтр заменяет чёрный контур на ваш оливковый (#7B963B), а белый оставляет белым -->
+    <filter id="olive-lines">
+      <feColorMatrix type="matrix" values="
+        0.52 0 0 0 0.48
+        0.41 0 0 0 0.59
+        0.77 0 0 0 0.23
+        0    0 0 1 0" />
+    </filter>
+  </defs>
+</svg>
+
     <!-- Экран ввода пароля -->
     <div id="passwordOverlay" class="password-overlay">
         <div class="password-card">
@@ -55,45 +68,58 @@
     </nav>
     <!-- Наша фотография -->
     <!-- Вертикальная лента квадратных фото -->
-
+<section class="bride-bg">
         <div>
             <h2 id="section1">Когда состоится?</h2> 
         </div>
         <!-- Календарь -->
-<div class="calendar">
-    <div class="calendar-month">Сентябрь 2027</div>
-    <div class="calendar-grid">
-        <div class="day-name">Пн</div>
-        <div class="day-name">Вт</div>
-        <div class="day-name">Ср</div>
-        <div class="day-name">Чт</div>
-        <div class="day-name">Пт</div>
-        <div class="day-name weekend">Сб</div>
-        <div class="day-name weekend">Вс</div>
+<div class="calendar-section">
+    <!-- Левый тортик -->
+    <img src="photo/Levaya.png" alt="" class="side-cake cake-left">
 
-        <div></div>
-        <div></div>
+    <!-- Ваш готовый календарь -->
+    <div class="calendar">
+        <div class="calendar-month">Сентябрь 2027</div>
+        <div class="calendar-grid">
+            <div class="day-name">Пн</div>
+            <div class="day-name">Вт</div>
+            <div class="day-name">Ср</div>
+            <div class="day-name">Чт</div>
+            <div class="day-name">Пт</div>
+            <div class="day-name weekend">Сб</div>
+            <div class="day-name weekend">Вс</div>
 
-        <div>1</div><div>2</div><div>3</div><div class="weekend">4</div><div class="weekend">5</div>
-        <div>6</div><div>7</div><div>8</div><div>9</div><div>10</div>
-        
-        <div class="wedding-day">
-            <span>11</span>
-            <svg class="heart-icon" viewBox="0 0 24 24">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
+            <div></div>
+            <div></div>
+
+            <div>1</div><div>2</div><div>3</div><div class="weekend">4</div><div class="weekend">5</div>
+            <div>6</div><div>7</div><div>8</div><div>9</div><div>10</div>
+            
+            <div class="wedding-day">
+                <span>11</span>
+                <svg class="heart-icon" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            
+            <div class="weekend">12</div>
+            <div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div class="weekend">18</div><div class="weekend">19</div>
+            <div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div class="weekend">25</div><div class="weekend">26</div>
+            <div>27</div><div>28</div><div>29</div><div>30</div>
         </div>
-        
-        <div class="weekend">12</div>
-        <div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div class="weekend">18</div><div class="weekend">19</div>
-        <div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div class="weekend">25</div><div class="weekend">26</div>
-        <div>27</div><div>28</div><div>29</div><div>30</div>
     </div>
-</div>
 
-<!-- Общая обёртка для таймера и календаря -->
-    <div class="datetime-wrapper">
-        <!-- Левая часть: таймер -->
+    <!-- Правый тортик -->
+    <img src="photo/Pravaya.png" alt="" class="side-cake cake-right">
+</div>
+</section>
+
+<div class="datetime-wrapper">
+    <!-- Верхний ряд: гости слева — таймер по центру — гости справа -->
+    <div class="timer-row">
+        <img src="photo/vodoopeople.png" alt="" class="side-guests guests-left">
+
+        <!-- Ваш существующий таймер без изменений -->
         <div class="timer">
             <div class="timer-item">
                 <span id="days">00</span>
@@ -112,6 +138,13 @@
                 <small>секунд</small>
             </div>
         </div>
+
+        <img src="photo/bodoopeople.png" alt="" class="side-guests guests-right">
+    </div>
+
+    <!-- Нижний ряд: веточка строго под таймером -->
+    <img src="photo/venok.png" alt="" class="timer-branch">
+</div>
 
     <h2 id="section2">Где?</h2>
     <div class="text">

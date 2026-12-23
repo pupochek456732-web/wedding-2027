@@ -8,6 +8,14 @@
     --text-muted: #595554;
 }
 
+@font-face {
+  font-family: 'MyCustomFont';
+  src: url('fonts/MyFont.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 html, body {
     margin: 0;
     padding: 0;
@@ -15,21 +23,28 @@ html, body {
     max-width: 100%;
     overflow-x: clip; /* Вместо hidden! Блокирует разъезжание сайта вбок, но НЕ ломает position: sticky */
     background-color: var(--bg-main);
-    font-family: 'Sofia Sans Condensed', sans-serif;
+    font-family: 'MyCustomFont', Arial, sans-serif;
     font-size: 20px;
     color: var(--text-dark);
     line-height: 1.4;
 }
 
-h1, h2, .date-title, .calendar-month {
+.date-title, .calendar-month {
     text-align: center;
-    font-family: 'Pacifico', cursive;
+    font-family: 'MyCustomFont', sans-serif;
     color: var(--accent-pink);
     font-weight: normal;
 }
 
+h1, h2{
+    text-align: center;
+    font-family: 'MyCustomFont', sans-serif;
+    color: #7B963B;
+    font-weight: normal;
+}
+
 h1 { font-size: 38px; margin: 20px 10px 15px; line-height: 1.2; }
-h2 { font-size: 34px; padding: 10px 20px; margin: 35px 0 15px; scroll-margin-top: 75px; }
+h2 { font-size: 70px; padding: 10px 20px; margin: 35px 0 15px; scroll-margin-top: 75px; }
 
 .text { text-align: center; max-width: 750px; margin: 0 auto; padding: 10px 15px; }
 
@@ -39,6 +54,7 @@ h2 { font-size: 34px; padding: 10px 20px; margin: 35px 0 15px; scroll-margin-top
     max-width: 750px;
     margin: 0 auto;
     box-sizing: border-box;
+    border: none !important;
 }
 
 /* Объединили два ваших блока .menu в один чистый блок */
@@ -232,21 +248,69 @@ h2 { font-size: 34px; padding: 10px 20px; margin: 35px 0 15px; scroll-margin-top
 }
 
 .calendar {
+    position: relative;
     width: 100%;
-    max-width: 310px;
-    margin: 0 auto; /* Единственная новая строчка — ставит календарь строго по центру */
-    background-color: var(--bg-white);
-    padding: 200px;
+    max-width: 420px;
+    margin: 0;
+    /* Увеличили отступы по бокам (68px) и снизу (85px), чтобы сдвинуть сетку к центру овала */
+    padding: 120px 68px 85px 68px; 
+    box-sizing: border-box;
+    background-color: transparent;
 }
+
+.calendar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('photo/frame.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    z-index: 0;
+    pointer-events: none;
+    filter: hue-rotate(115deg) saturate(0.85) brightness(0.92);
+}
+
+.calendar-month {
+    position: relative;
+    z-index: 1;
+    font-size: 22px;
+    margin: 0 auto 8px auto;
+    border-bottom: 1px solid var(--bg-card-pink);
+    padding-bottom: 6px;
+}
+
+.calendar-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px; /* Уменьшили зазор между столбцами (было 4px) */
+    text-align: center;
+}
+
+.calendar-grid div {
+    height: 29px; /* Сделали строки чуть компактнее по высоте (было 34px) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+
 @media (max-width: 650px) {
     .calendar {
-        padding: 200px 15px;
-        box-sizing: border-box;
+        max-width: 360px;
+        margin: 70px auto;
+        padding: 100px 55px 70px 55px;
+    }
+    .calendar-grid div {
+        height: 26px;
+        font-size: 15px;
     }
 }
-.calendar-month { font-size: 22px; margin: 0 auto; border-bottom: 1px solid var(--bg-card-pink); padding-bottom: 6px; }
-.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
-.calendar-grid div { height: 34px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
 
 .day-name { font-weight: bold; color: var(--accent-green); }
 .weekend { color: var(--accent-pink); }
@@ -711,4 +775,170 @@ button[title*="верх"],
 
 #section1 {
     margin-top: 200px; /* Увеличиваем отступ сверху от картинки до заголовка (было 35px) */
+}
+
+.calendar-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.calendar-section .calendar {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.side-cake {
+    width: 175px;
+    height: auto;
+    display: block;
+    pointer-events: none;
+
+    /* Применяем оливковый SVG-фильтр */
+    filter: url(#olive-lines);
+}
+
+.cake-left {
+    transform: translateY(25px) rotate(-5deg);
+}
+
+.cake-right {
+    transform: translateY(-20px) rotate(5deg);
+}
+
+@media (max-width: 950px) {
+    .calendar-section {
+        margin: 40px auto;
+    }
+    .side-cake {
+        display: none;
+    }
+}
+
+.bride-bg {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 40px 0 60px 0;
+    
+    /* Фон от невесты во всю ширину без белых рамок */
+    background-image: url('photo/hurts.jpg');
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% auto; /* Растягивает ровно от левого края экрана до правого */
+}
+
+/* Гарантируем, что весь текст, тортики и календарь находятся ПОВЕРХ фона */
+.bride-bg > * {
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 768px) {
+    .bride-bg {
+        background-size: cover; /* Картинка заполняет всю высоту блока, а не сжимается сверху */
+        background-position: center center; /* Центрируем узор, чтобы сердечки равномерно легли вокруг текста */
+        background-repeat: repeat-y; /* Если блок на телефоне очень высокий, фон плавно продолжится вниз */
+    }
+}
+
+.datetime-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.timer-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* Жёстко центрируем сам таймер, перебивая старые правила из шаблона */
+.timer-row .timer {
+    margin: 0 auto !important;
+    justify-content: center !important;
+    position: relative;
+    z-index: 2;
+}
+
+/* Ставим гостей по краям абсолютно — они больше вообще не влияют на центр таймера */
+.guests-left {
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-55%);
+    width: 240px;
+    height: auto;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    z-index: 1;
+}
+
+.guests-right {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-63%); /* Подняли ровно на уровень ног левых гостей */
+    width: 410px;
+    height: auto;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    z-index: 1;
+}
+
+/* Веточка ровно под центром таймера */
+.timer-branch {
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    margin: 15px auto 0 auto;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    position: relative;
+    z-index: 2;
+}
+
+/* На экранах меньше 950px прячем гостей */
+@media (max-width: 950px) {
+    .guests-left,
+    .guests-right {
+        display: none;
+    }
+    .timer-branch {
+        max-width: 300px;
+    }
+}
+
+/* Убираем лишний белый разрыв между календарём и таймером на телефоне */
+@media (max-width: 768px) {
+    .bride-bg {
+        padding-bottom: 10px !important;
+    }
+
+    .calendar-section {
+        margin-top: 15px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .datetime-wrapper {
+        margin-top: 0 !important;
+        padding-top: 10px !important;
+        padding-bottom: 20px !important;
+    }
 }
