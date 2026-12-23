@@ -1,5 +1,5 @@
 :root {
-    --bg-main: #EADFD5;        /* Тёплый песочно-бежевый фон потемнее (вместо светлого #FAF6F0) */
+    --bg-main: #ffffff;        /* Тёплый песочно-бежевый фон потемнее (вместо светлого #FAF6F0) */
     --bg-card-pink: #F5E1E6;   /* Карточки оставляем нежно-розовыми — на тёмном фоне они заиграют ещё ярче */
     --bg-white: #FFFFFF;
     --accent-pink: #B84A64;    /* Сделали розовый цвет заголовков чуть насыщеннее для лучшего контраста */
@@ -13,7 +13,7 @@ html, body {
     padding: 0;
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden; /* Намертво блокирует разъезжание сайта вбок на телефоне */
+    overflow-x: clip; /* Вместо hidden! Блокирует разъезжание сайта вбок, но НЕ ломает position: sticky */
     background-color: var(--bg-main);
     font-family: 'Sofia Sans Condensed', sans-serif;
     font-size: 20px;
@@ -33,46 +33,40 @@ h2 { font-size: 34px; padding: 10px 20px; margin: 35px 0 15px; scroll-margin-top
 
 .text { text-align: center; max-width: 750px; margin: 0 auto; padding: 10px 15px; }
 
-/* Выравниваем все контентные блоки и задаём одинаковые отступы по бокам (по 15px) */
-.locations,
-.details-grid,
-.survey-card,
-.final-section,
-.text,
-.menu {
-    width: calc(100% - 15px); /* Оставляем по 15px воздуха слева и справа */
-    margin-left: auto;
-    margin-right: auto;
-    box-sizing: border-box;
-}
-
 /* Убираем лишние отступы у самих карточек внутри .locations, чтобы не сдвигались */
 .location-card {
     width: 100%;
-    max-width: 550px;
+    max-width: 750px;
     margin: 0 auto;
     box-sizing: border-box;
 }
 
+/* Объединили два ваших блока .menu в один чистый блок */
 .menu {
-    position: sticky;
-    top: max(12px, env(safe-area-inset-top));                                       /* Небольшой отступ от верхнего края экрана */
+    position: fixed; /* Фиксируем меню поверх фото в самом верху экрана */
+    top: max(12px, env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%); /* Ставим капсулу строго по центру */
     z-index: 90;
-    max-width: 780px;                                /* Ограничиваем ширину, чтобы меню не расползалось на весь монитор */
-    margin: 0 auto 25px;                             /* Центрируем капсулу */
+    
+    width: calc(100% - 40px);
+    max-width: 1450px;
+    margin: 0; /* Убираем любые внешние отступы, чтобы не было белой полосы */
+    
+    box-sizing: border-box;
     background-color: rgba(250, 246, 240, 0.88);
     backdrop-filter: blur(8px);
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
-    padding: 8px 14px;
-    border: 1.5px solid rgba(201, 100, 123, 0.35);   /* Тонкая розовая рамка по всему периметру */
-    border-radius: 25px;                             /* Красивое закругление краёв */
-    box-shadow: 0 6px 20px rgba(201, 100, 123, 0.12); /* Мягкая воздушная тень */
+    gap: 14px;
+    padding: 12px 24px;
+    border: 1.5px solid rgba(201, 100, 123, 0.35);
+    border-radius: 25px;
+    box-shadow: 0 6px 20px rgba(201, 100, 123, 0.12);
 }
 
-
+/* Базовый стиль всех кнопок на сайте */
 .btn {
     display: inline-block;
     text-decoration: none;
@@ -88,7 +82,22 @@ h2 { font-size: 34px; padding: 10px 20px; margin: 35px 0 15px; scroll-margin-top
     white-space: nowrap;
 }
 
-.btn:hover, .btn:active { background-color: var(--accent-pink); color: var(--bg-white); }
+/* Делаем широкими ТОЛЬКО кнопки внутри верхнего меню */
+.menu .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 115px;         /* Минимальная ширина — короткие кнопки («Детали», «Виш-лист») станут шире */
+    padding: 8px 22px;        /* Увеличили боковые отступы (было 14px) */
+    border-radius: 12px;      /* Остаётся форма закруглённого квадратика/прямоугольника */
+    text-align: center;
+    flex-shrink: 0;           /* Важно для телефонов: запрещает сжимать кнопки при горизонтальном скролле */
+}
+
+.btn:hover, .btn:active { 
+    background-color: var(--accent-pink); 
+    color: var(--bg-white); 
+}
 
 @media (max-width: 650px) {
     .menu {
@@ -103,12 +112,14 @@ h2 { font-size: 34px; padding: 10px 20px; margin: 35px 0 15px; scroll-margin-top
 
 /* Каждый блок с фотографией */
 .photo-slot picture,
+.photo-slot img,
 .main-photo {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
+    height: auto !important; /* Высота подстраивается строго по пропорциям картинки */
+    object-fit: contain;
+    margin: 0;
+    padding: 0;
 }
 
 /* Сама фотография внутри */
@@ -121,22 +132,119 @@ h2 { font-size: 34px; padding: 10px 20px; margin: 35px 0 15px; scroll-margin-top
 }
 
 .date-title { font-size: 24px; margin: 0 0 20px; }
-.datetime-wrapper { display: flex; flex-direction: column; align-items: center; gap: 25px; }
-.timer { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-
-.timer-item {
-    background-color: var(--bg-card-pink);
-    border: 2px solid var(--accent-pink);
-    border-radius: 12px;
-    padding: 10px 12px;
-    min-width: 72px;
-    text-align: center;
+.timer {
+    display: flex;              /* Меняем inline-flex на flex, чтобы легко центрировать */
+    width: fit-content;         /* Ширина подстраивается ровно под содержимое */
+    margin: 0 auto;             /* Ставит таймер строго по центру экрана */
+    justify-content: center;
+    align-items: center;
+    gap: 22px;                  /* Чуть больше воздуха, так как рамки больше нет */
+    padding: 10px 20px;
+    background: transparent;    /* Убираем розовый фон */
+    border: none;               /* Убираем сплошную рамку */
+    box-shadow: none;           /* Убираем тень */
+    position: relative;
 }
 
-.timer-item span { display: block; font-size: 28px; font-weight: bold; color: var(--accent-green); }
+/* Полностью отключаем внутреннюю пунктирную рамку */
+.timer::before {
+    display: none;
+}
 
-.calendar { width: 100%; max-width: 310px; background-color: var(--bg-white); padding: 15px; }
-.calendar-month { font-size: 22px; margin-bottom: 10px; border-bottom: 1px solid var(--bg-card-pink); padding-bottom: 6px; }
+.timer-item {
+    position: relative;
+    min-width: 64px;
+    text-align: center;
+    padding: 0 6px;
+}
+
+/* Маленькое сердечко-разделитель между блоками цифр */
+.timer-item:not(:last-child)::after {
+    content: "♥";
+    position: absolute;
+    right: -15px;
+    top: 45%;
+    transform: translateY(-50%);
+    color: var(--accent-pink);
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.timer-item {
+    position: relative;
+    min-width: 64px;
+    text-align: center;
+    padding: 0 6px;
+}
+
+/* Маленькое сердечко-разделитель между блоками цифр */
+.timer-item:not(:last-child)::after {
+    content: "♥";
+    position: absolute;
+    right: -13px;
+    top: 45%;
+    transform: translateY(-50%);
+    color: var(--accent-pink);
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.timer-item span {
+    display: block;
+    font-family: 'Pacifico', cursive;
+    font-size: 30px;
+    line-height: 1.15;
+    color: var(--accent-green);
+}
+
+.timer-item small {
+    display: block;
+    font-size: 15px;
+    color: var(--text-dark);
+}
+
+/* Адаптация таймера для узких экранов телефонов */
+@media (max-width: 480px) {
+    .timer {
+        gap: 12px;               /* Уменьшаем расстояние между блоками (было 22px) */
+        padding: 10px 8px;       /* Убираем лишние поля по краям */
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .timer-item {
+        min-width: auto;         /* Снимаем жёсткую ширину 64px, чтобы колонки стали компактнее */
+        padding: 0 4px;
+    }
+
+    .timer-item span {
+        font-size: 24px;         /* Чуть уменьшаем цифры (было 30px) */
+    }
+
+    .timer-item small {
+        font-size: 13px;         /* Чуть уменьшаем подписи (было 15px) */
+    }
+
+    .timer-item:not(:last-child)::after {
+        right: -9px;             /* Подтягиваем сердечки строго в центр между цифрами */
+        font-size: 11px;
+    }
+}
+
+.calendar {
+    width: 100%;
+    max-width: 310px;
+    margin: 0 auto; /* Единственная новая строчка — ставит календарь строго по центру */
+    background-color: var(--bg-white);
+    padding: 200px;
+}
+@media (max-width: 650px) {
+    .calendar {
+        padding: 200px 15px;
+        box-sizing: border-box;
+    }
+}
+.calendar-month { font-size: 22px; margin: 0 auto; border-bottom: 1px solid var(--bg-card-pink); padding-bottom: 6px; }
 .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
 .calendar-grid div { height: 34px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
 
@@ -154,7 +262,7 @@ h2 { font-size: 34px; padding: 10px 20px; margin: 35px 0 15px; scroll-margin-top
     transform: translate(-50%, -50%);
     z-index: 1;
     fill: none;
-    stroke: #D64550;
+    stroke: #d169ae;
     stroke-width: 2.2;
     animation: heartbeat 1.8s infinite ease-in-out;
 }
@@ -444,7 +552,7 @@ body::before {
 
 .welcome-text h1 {
     text-align: left;
-    margin-top: 0;
+    margin-top: photo-feed0;
 }
 
 /* На узких экранах телефонов ставим зайцев сверху по центру, чтобы текст читался свободно */
@@ -506,15 +614,19 @@ body::before {
 .photo-feed {
     display: flex;
     flex-direction: column;
-    gap: 0;
+    gap: 0 !important;
     width: 100%;
-    margin: 0 0 25px 0;
+    max-width: 1000px; /* Можно убрать, если нужно строго на всю ширину экрана */
+    margin: 0 auto 25px auto;
+    line-height: 0; /* Убирает скрытый текстовый отступ снизу у картинок */
 }
 
-@media (max-width: 768px) {
-    .photo-slot {
-        height: 85vh; /* Занимает 85% высоты экрана любого телефона без дикого зума */
-    }
+.photo-slot {
+    width: 100%;
+    height: auto !important;
+    margin: 0;
+    padding: 0;
+    line-height: 0;
 }
 
 /* 1. Возвращаем красивое оформление карточкам локаций */
@@ -542,4 +654,61 @@ body::before {
     text-align: center;
     padding: 12px 10px;
     font-size: 18px;
+}
+
+/* 1. Поля ввода и кнопки в анкете строго по ширине карточки */
+.survey-card input[type="text"],
+.survey-card input[type="tel"],
+.survey-card textarea,
+.survey-card select,
+.survey-card button {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* 2. Исправляем зелёную кнопку «Отправить анкету» и кнопку добавления трека */
+.survey-card button {
+    padding: 14px 12px;
+    font-size: 18px;
+    line-height: 1.2;
+    white-space: normal; /* Разрешаем перенос текста, если экран совсем узкий */
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 3. Уменьшаем шрифт подсказки (placeholder) в поле трека, чтобы помещалось целиком */
+.survey-card input::placeholder {
+    font-size: 16px;
+}
+
+/* 4. Делаем кнопку «Наверх» чуть компактнее и отодвигаем в угол, чтобы не закрывала кнопки */
+.scroll-top,
+#scrollTopBtn,
+button[title*="верх"],
+.back-to-top {
+    width: 42px !important;
+    height: 42px !important;
+    right: 12px !important;
+    bottom: 12px !important;
+    font-size: 18px !important;
+    opacity: 0.85;
+}
+
+/* 5. Дополнительная усадка шрифтов для очень узких экранов (меньше 380px) */
+@media (max-width: 380px) {
+    .survey-card button {
+        font-size: 16px;
+        padding: 12px 8px;
+    }
+
+    .survey-card input::placeholder {
+        font-size: 14px;
+    }
+}
+
+#section1 {
+    margin-top: 200px; /* Увеличиваем отступ сверху от картинки до заголовка (было 35px) */
 }

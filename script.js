@@ -1,29 +1,53 @@
-// 1. Задаем целевую дату свадьбы
-const weddingDate = new Date('2027-09-11T14:00:00').getTime();
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Задаем целевую дату свадьбы (11 сентября 2027, 14:00)
+    const weddingDate = new Date('2027-09-11T14:00:00').getTime();
 
-// 2. Функция обновления таймера
-function updateTimer() {
-    const now = new Date().getTime();
-    const diff = weddingDate - now;
-
-    if (diff <= 0) {
-        document.querySelector('.timer').innerHTML = '<b>Этот счастливый день настал!</b>';
-        return;
+    // Функция для красивого склонения слов (1 день, 2 дня, 5 дней)
+    function declOfNum(number, titles) {
+        const cases = [2, 0, 1, 1, 1, 2];
+        return titles[(number % 100 > 4 && number % 100 < 20) ? 2 : cases[(number % 10 < 5) ? number % 10 : 5]];
     }
 
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / 1000 / 60) % 60);
-    const seconds = Math.floor((diff / 1000) % 60);
+    // 2. Функция обновления таймера
+    function updateTimer() {
+        const timerContainer = document.querySelector('.timer');
+        if (!timerContainer) return;
 
-    document.getElementById('days').textContent = String(days).padStart(2, '0');
-    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
-}
+        const now = new Date().getTime();
+        const diff = weddingDate - now;
 
-updateTimer();
-setInterval(updateTimer, 1000);
+        if (diff <= 0) {
+            timerContainer.innerHTML = '<div class="timer-item" style="padding: 18px 28px;"><span style="font-size: 24px;">Этот счастливый день настал! ♥</span></div>';
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / 1000 / 60) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+
+        if (daysEl && hoursEl && minutesEl && secondsEl) {
+            daysEl.textContent = String(days).padStart(2, '0');
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minutesEl.textContent = String(minutes).padStart(2, '0');
+            secondsEl.textContent = String(seconds).padStart(2, '0');
+
+            // Автоматически меняем подписи на правильные окончания
+            daysEl.nextElementSibling.textContent = declOfNum(days, ['день', 'дня', 'дней']);
+            hoursEl.nextElementSibling.textContent = declOfNum(hours, ['час', 'часа', 'часов']);
+            minutesEl.nextElementSibling.textContent = declOfNum(minutes, ['минута', 'минуты', 'минут']);
+            secondsEl.nextElementSibling.textContent = declOfNum(seconds, ['секунда', 'секунды', 'секунд']);
+        }
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+});
 
 // --- ПОКАЗ/СКРЫТИЕ КНОПОК ДОБАВЛЕНИЯ ГОСТЕЙ (+1 / ДЕТИ) ---
 const plusOneRadios = document.querySelectorAll('input[name="plusOne"]');

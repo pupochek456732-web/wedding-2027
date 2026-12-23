@@ -26,6 +26,24 @@
         </div>
     </div>
 
+    <div class="photo-slot">
+    <!-- Первая фотография -->
+    <picture>
+        <!-- Если ширина экрана 768px и меньше (телефоны) -->
+        <source media="(max-width: 768px)" srcset="photo/foto_phone.jpg">
+        <!-- Во всех остальных случаях (компьютеры и планшеты) -->
+        <img src="photo/foto_2.jpg" alt="Наша фотография 1" class="main-photo">
+    </picture>
+
+    <!-- Вторая фотография (замените названия файлов на свои) -->
+    <picture>
+        <!-- Если для телефона есть отдельное фото, укажите его здесь (если нет — удалите строку <source>) -->
+        <source media="(max-width: 768px)" srcset="photo/foto_2_cont_mob.jpg">
+        <!-- Основное второе фото -->
+        <img src="photo/foto_2_cont.jpg" alt="Наша фотография 2" class="main-photo">
+    </picture>
+</div>
+
     <nav class="menu">
         <a href="#section1" class="btn">Дата свадьбы</a>
         <a href="#section2" class="btn">Место проведения</a>
@@ -37,57 +55,10 @@
     </nav>
     <!-- Наша фотография -->
     <!-- Вертикальная лента квадратных фото -->
-<div class="photo-slot">
-    <picture>
-        <!-- Если ширина экрана 768px и меньше (телефоны) — грузится эта картинка -->
-        <source media="(max-width: 768px)" srcset="photo/foto_phone.png">
-        
-        <!-- Во всех остальных случаях (компьютеры и планшеты) — грузится основная -->
-        <img src="photo/foto_2.png" alt="Наша фотография" class="main-photo">
-    </picture>
-</div>
-</div>
-    <!-- Сюда можно добавить сколько угодно новых фото -->
-</div>
-    <div class="welcome-flex">
-    <!-- Первый зайчик слева -->
-    <img src="photo/bunny1.png" alt="Амурчик с луком" class="welcome-bunnies">
-
-    <!-- Приветственный текст справа -->
-    <div class="welcome-text">
-        <h1>Дорогие друзья, родные и близкие!</h1>
-        <p>Скоро состоится очень важное и счастливое для нас событие - наша свадьба! С большим удовольствием приглашаем вас разделить с нами эту радость!</p>
-    </div>
-</div>
-
 
         <div>
             <h2 id="section1">Когда состоится?</h2> 
-<div class="text">
-    <p class="date-title">11 сентября 2027 года</p>
-
-    <!-- Общая обёртка для таймера и календаря -->
-    <div class="datetime-wrapper">
-        <!-- Левая часть: таймер -->
-        <div class="timer">
-            <div class="timer-item">
-                <span id="days">00</span>
-                <small>дней</small>
-            </div>
-            <div class="timer-item">
-                <span id="hours">00</span>
-                <small>часов</small>
-            </div>
-            <div class="timer-item">
-                <span id="minutes">00</span>
-                <small>минут</small>
-            </div>
-            <div class="timer-item">
-                <span id="seconds">00</span>
-                <small>секунд</small>
-            </div>
         </div>
-
         <!-- Календарь -->
 <div class="calendar">
     <div class="calendar-month">Сентябрь 2027</div>
@@ -119,6 +90,28 @@
         <div>27</div><div>28</div><div>29</div><div>30</div>
     </div>
 </div>
+
+<!-- Общая обёртка для таймера и календаря -->
+    <div class="datetime-wrapper">
+        <!-- Левая часть: таймер -->
+        <div class="timer">
+            <div class="timer-item">
+                <span id="days">00</span>
+                <small>дней</small>
+            </div>
+            <div class="timer-item">
+                <span id="hours">00</span>
+                <small>часов</small>
+            </div>
+            <div class="timer-item">
+                <span id="minutes">00</span>
+                <small>минут</small>
+            </div>
+            <div class="timer-item">
+                <span id="seconds">00</span>
+                <small>секунд</small>
+            </div>
+        </div>
 
     <h2 id="section2">Где?</h2>
     <div class="text">
@@ -276,13 +269,13 @@
                 <label><input type="radio" name="allergy" value="Имеется"> имеется</label>
                 <label><input type="radio" name="allergy" value="Не имеется" checked> не имеется</label>
             </div>
-            <input type="text" id="allergyText" name="allergyText" class="line-input" placeholder="Аллергены (укажите продукты, если есть)...">
+            <input type="text" id="allergyText" name="allergyText" class="line-input" placeholder="Аллергены (какие продукты?)">
         </div>
 
         <!-- Вопрос 6 -->
         <div class="question">
             <label class="q-title" for="music">6. Если у вас есть пожелания по музыке, можете указать названия треков и мы учтём их при составлении плейлиста</label>
-            <input type="text" id="music" name="music[]" class="line-input" placeholder="Исполнитель — название песни...">
+            <input type="text" id="music" name="music[]" class="line-input" placeholder="Исполнитель — трек">
             <div id="extraMusicList" class="extra-guests-list"></div>
             <button type="button" id="addMusicBtn" class="add-guest-btn">+ Добавить ещё трек</button>
         </div>
